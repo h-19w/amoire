@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ meta.title }}</h1>
+    <p class="sub">{{ rows|length }} record{{ '' if rows|length == 1 else 's' }}{% if q %} matching “{{ q }}”{% endif %}</p>
+  </div>
+  {% if meta.new_route %}
+    <a class="btn btn-primary" href="{{ url_for(meta.new_route) }}">+ Add</a>
+  {% endif %}
+</div>
+
+<form class="filterbar" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search {{ meta.title|lower }}…">
+  <button class="btn" type="submit">Search</button>
+  {% if q %}<a class="btn btn-ghost" href="{{ url_for('table_list', table_name=table_name) }}">Clear</a>{% endif %}
+</form>
+
+{% if meta.view == 'grid' %}
+  <div class="grid">
+    {% for r in rows %}
+      <div class="tile-wrap">
+        <a class="tile" href="{{ url_for(meta.edit_route, public_id=r.public_id) if meta.edit_route else '#' }}">
+          <img src="{{ url_for('media', public_id=r.public_id) }}" alt="{{ r.name }}" loading="lazy">
+          <span class="tile-name">{{ r.name }}</span>
+          <span class="tile-meta">{{ r.colour }} · {{ r.season }}</span>
+          <span class="tile-badge">{{ r.wear_count }} wears</span>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+  {% if not rows %}<p class="empty">No items yet. <a href="{{ url_for('item_new') }}">Add your first item</a>.</p>{% endif %}
+{% else %}
+  <div class="card table-card">
+    <table class="data">
+      <thead>
+        <tr>
+          {% for key, label in meta.columns %}<th>{{ label }}</th>{% endfor %}
+          <th class="actions"></th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          {% for key, label in meta.columns %}
+            <td>{{ r[key] if r[key] is not none else '—' }}</td>
+          {% endfor %}
+          <td class="actions">
+            {% if meta.edit_route %}
+              <a class="btn btn-xs" href="{{ url_for(meta.edit_route, public_id=r.public_id) }}">Edit</a>
+            {% endif %}
+            {% if meta.delete_route %}
+              <form method="post" action="{{ url_for(meta.delete_route, public_id=r.public_id) }}" class="inline"
+                    onsubmit="return confirm('Delete this record? This cannot be undone.');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-xs btn-danger" type="submit">Delete</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if not rows %}<p class="empty">No records.</p>{% endif %}
+  </div>
+{% endif %}
+
+{% endblock %}

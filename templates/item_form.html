@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit item' if item else 'Add item' }}{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ 'Edit item' if item else 'Add a clothing item' }}</h1>
+    <p class="sub">Photo, category, colour and season are required. The rest can wait.</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='clothing_item') }}">Cancel</a>
+</div>
+
+{% if errors %}
+  <div class="flash flash-error">
+    <strong>Please fix {{ errors|length }} thing{{ '' if errors|length == 1 else 's' }}:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="record-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="record-main">
+    <fieldset>
+      <legend>Details</legend>
+
+      <label>Name
+        <input name="name" required maxlength="80"
+               value="{{ form.name or (item.name if item else '') }}">
+      </label>
+
+      <label>Category
+        <select name="category_id" required>
+          <option value="">Choose…</option>
+          {% set current_cat = form.category_id or (item.category_id if item else '') %}
+          {% for c in categories %}
+            <option value="{{ c.category_id }}" {% if current_cat|string == c.category_id|string %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <div class="row">
+        <label>Colour
+          <input name="colour" required maxlength="30"
+                 value="{{ form.colour or (item.colour if item else '') }}">
+        </label>
+        <label>Price
+          <input name="price" type="number" step="0.01" min="0" required
+                 value="{{ form.price or (item.price if item else '') }}">
+        </label>
+      </div>
+
+      <label>Season
+        <div class="chips">
+          {% set current_season = form.season or (item.season if item else '') %}
+          {% for s in seasons %}
+            <label class="chip">
+              <input type="radio" name="season" value="{{ s }}" {% if current_season == s %}checked{% endif %} required>
+              <span>{{ s }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </label>
+
+      <div class="row">
+        <label>Style
+          <input name="style" maxlength="30" placeholder="casual, formal…"
+                 value="{{ form.style or (item.style if item else '') }}">
+        </label>
+        <label>Tags
+          <input name="tags" maxlength="255" placeholder="wool, winter"
+                 value="{{ form.tags or (item.tags if item else '') }}">
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <aside class="record-side">
+    <fieldset>
+      <legend>Photo</legend>
+      {% if item %}
+        <img class="preview" src="{{ url_for('media', public_id=item.public_id) }}" alt="{{ item.name }}">
+        <p class="fine">Upload a new file to replace the current photo.</p>
+      {% endif %}
+      <label class="dropzone">
+        <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" {% if not item %}required{% endif %}>
+        <span>{{ 'Choose a different photo' if item else 'Choose a photo' }}</span>
+      </label>
+      <p class="fine">JPG, PNG or WebP · max 5 MB · stored privately, served only through your account.</p>
+    </fieldset>
+  </aside>
+
+  <div class="record-actions">
+    <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='clothing_item') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if item else 'Save item' }}</button>
+  </div>
+</form>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>Good to see you, {{ current_user().username }}.</h1>
+    <p class="sub">Here is what your wardrobe is doing right now.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('item_new') }}">+ Add item</a>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi">
+    <span class="kpi-l">Utilisation</span>
+    <span class="kpi-n">{{ util }}<small>%</small></span>
+    <span class="kpi-h">{{ kpi.worn_items or 0 }} of {{ kpi.total_items or 0 }} items worn at least once</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-l">Cost / wear</span>
+    <span class="kpi-n">${{ '%.2f'|format(kpi.cost_per_wear or 0) }}</span>
+    <span class="kpi-h">average across worn items</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-l">Not worn in 90 days</span>
+    <span class="kpi-n">{{ dormant|length }}</span>
+    <span class="kpi-h">flagged by the cursor procedure</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-l">Total wears</span>
+    <span class="kpi-n">{{ kpi.total_wears or 0 }}</span>
+    <span class="kpi-h">counted by the database trigger</span>
+  </div>
+</div>
+
+<div class="two-col">
+
+  <section class="card">
+    <div class="card-head">
+      <h2>What did you wear today?</h2>
+      <a class="link" href="{{ url_for('table_list', table_name='outfit') }}">All outfits</a>
+    </div>
+    {% if outfit_today %}
+      <div class="today">
+        <div class="today-meta">
+          <h3>{{ outfit_today.name }}</h3>
+          <p class="muted">{{ outfit_today.occasion or 'No occasion set' }} · {{ outfit_today.pieces }} pieces · worn {{ outfit_today.times_worn }}×</p>
+        </div>
+        <form method="post" action="{{ url_for('wear_quick', outfit_public_id=outfit_today.public_id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-primary" type="submit">I wore this</button>
+        </form>
+      </div>
+      <p class="fine">One click writes a wear record. The trigger then raises every item's wear count.</p>
+    {% else %}
+      <p class="empty">No outfits yet. <a href="{{ url_for('outfit_new') }}">Build your first one</a>.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Forgotten pieces</h2>
+      <span class="pill">{{ dormant|length }}</span>
+    </div>
+    {% if dormant %}
+      <div class="thumb-row">
+        {% for d in dormant[:4] %}
+          <figure class="thumb">
+            <img src="{{ url_for('media', public_id=d.public_id) }}" alt="{{ d.name }}">
+            <figcaption>{{ d.name }}<br><span class="muted">{{ 'never worn' if not d.last_worn else d.days_idle ~ ' days' }}</span></figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      <a class="link" href="{{ url_for('table_list', table_name='clothing_item') }}">See all {{ dormant|length }}</a>
+    {% else %}
+      <p class="empty">Nothing is gathering dust. Good.</p>
+    {% endif %}
+  </section>
+
+</div>
+
+<div class="two-col">
+  <section class="card">
+    <div class="card-head"><h2>Recent wears</h2></div>
+    {% if recent %}
+      <table class="mini">
+        <tbody>
+        {% for r in recent %}
+          <tr><td>{{ r.worn_date }}</td><td>{{ r.outfit }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">No wear records yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Most worn</h2></div>
+    {% if most_worn %}
+      <ul class="bar-list">
+      {% for m in most_worn %}
+        <li>
+          <span class="bar-label">{{ m.name }}</span>
+          {% set pct = (((m.wear_count / most_worn[0].wear_count) * 20)|round(0, 'floor')|int) * 5 %}<span class="bar"><span class="w-{{ pct }}"></span></span>
+          <span class="bar-val">{{ m.wear_count }}</span>
+        </li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">Nothing worn yet.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Your closet</h2>
+    <a class="link" href="{{ url_for('table_list', table_name='clothing_item') }}">View all</a>
+  </div>
+  {% if closet %}
+    <div class="grid">
+      {% for c in closet %}
+        <a class="tile" href="{{ url_for('table_list', table_name='clothing_item') }}">
+          <img src="{{ url_for('media', public_id=c.public_id) }}" alt="{{ c.name }}" loading="lazy">
+          <span class="tile-name">{{ c.name }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">Your closet is empty. <a href="{{ url_for('item_new') }}">Add your first item</a>.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>All tables</h2></div>
+  <div class="table-links">
+    <a href="{{ url_for('table_list', table_name='clothing_item') }}">Clothing items</a>
+    <a href="{{ url_for('table_list', table_name='outfit') }}">Outfits</a>
+    <a href="{{ url_for('table_list', table_name='wear_history') }}">Wear history</a>
+    <a href="{{ url_for('table_list', table_name='category') }}">Categories</a>
+    <a href="{{ url_for('report_wear') }}">Report: wear frequency</a>
+    <a href="{{ url_for('report_outfits') }}">Report: outfits</a>
+  </div>
+</section>
+
+{% endblock %}

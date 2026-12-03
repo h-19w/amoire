@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit outfit' if outfit else 'New outfit' }}{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ 'Edit outfit' if outfit else 'Build an outfit' }}</h1>
+    <p class="sub">Pick from your own closet. Only your items are listed.</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='outfit') }}">Cancel</a>
+</div>
+
+{% if errors %}
+  <div class="flash flash-error">
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" class="record-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="record-main">
+    <fieldset>
+      <legend>Details</legend>
+      <label>Outfit name
+        <input name="name" required maxlength="80"
+               value="{{ form.name or (outfit.name if outfit else '') }}">
+      </label>
+      <label>Occasion
+        <input name="occasion" maxlength="40" placeholder="Work, weekend, going out…"
+               value="{{ form.occasion or (outfit.occasion if outfit else '') }}">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pieces <span class="pill">{{ items|length }} in your closet</span></legend>
+      {% if items %}
+        <div class="pick-grid">
+          {% for it in items %}
+            <label class="pick">
+              <input type="checkbox" name="items" value="{{ it.public_id }}"
+                     {% if it.public_id in selected %}checked{% endif %}>
+              <img src="{{ url_for('media', public_id=it.public_id) }}" alt="{{ it.name }}">
+              <span>{{ it.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty">You need items first. <a href="{{ url_for('item_new') }}">Add one</a>.</p>
+      {% endif %}
+    </fieldset>
+  </div>
+
+  <div class="record-actions">
+    <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='outfit') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if outfit else 'Save outfit' }}</button>
+  </div>
+</form>
+
+{% endblock %}

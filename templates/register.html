@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-wrap single">
+  <div class="auth-card wide">
+    <h2>Create an account</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Username
+        <input name="username" required autocomplete="username" minlength="3" maxlength="50">
+        <small>3–50 letters, digits or underscores.</small>
+      </label>
+      <label>Email
+        <input name="email" type="email" required autocomplete="email">
+      </label>
+      <label>Password
+        <input name="password" type="password" required autocomplete="new-password" minlength="10">
+        <small>At least 10 characters. Never shown again.</small>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    </form>
+    <p class="fine">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

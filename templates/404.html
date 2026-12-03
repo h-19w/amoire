@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="empty-page">
+  <p class="eyebrow">404</p>
+  <h1>We couldn't find that.</h1>
+  <p class="lede">
+    The record does not exist, or it belongs to a different account.
+    Either way, there is nothing here for you.
+  </p>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Back to your wardrobe</a>
+</div>
+{% endblock %}

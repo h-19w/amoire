@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-copy">
+    <h1>Wear what you own.</h1>
+    <p class="lede">
+      Amoire keeps your wardrobe in one place, remembers what you actually wear,
+      and shows you the pieces you have forgotten about.
+    </p>
+    <ul class="bullets">
+      <li>Track every item with a photo, colour, season and style.</li>
+      <li>Log what you wore — wear counts update automatically.</li>
+      <li>See cost per wear and the items sitting idle for 90 days.</li>
+    </ul>
+  </div>
+
+  <div class="auth-card">
+    <h2>Sign in</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Username
+        <input name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+    <p class="fine">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <div class="demo-hint">
+      <strong>Demo accounts</strong>
+      <code>demo_a / DemoPass!2026</code>
+      <code>demo_b / DemoPass!2026</code>
+    </div>
+  </div>
+</div>
+{% endblock %}

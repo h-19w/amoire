@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Outfit report{% endblock %}
+{% block body_class %}report{% endblock %}
+{% block content %}
+
+<div class="toolbar no-print">
+  <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">← Dashboard</a>
+  <div class="toolbar-right">
+    <a class="btn btn-ghost" href="{{ url_for('report_wear') }}">Wear report</a>
+    <button class="btn btn-primary" onclick="window.print()">Print</button>
+  </div>
+</div>
+
+<header class="report-head">
+  <p class="eyebrow">Wardrobe report</p>
+  <h1>Outfits and their pieces</h1>
+  <p class="report-meta">{{ current_user().username }} · generated {{ generated }}</p>
+</header>
+
+{% for o in outfits %}
+  <article class="outfit-card">
+    <div class="outfit-card-head">
+      <div>
+        <h2>{{ o.name }}</h2>
+        <p class="muted">{{ o.occasion or 'No occasion' }} · worn {{ o.times_worn }} time{{ '' if o.times_worn == 1 else 's' }}</p>
+      </div>
+      <span class="pill">{{ by_outfit.get(o.public_id, [])|length }} pieces</span>
+    </div>
+    <div class="outfit-pieces">
+      {% for p in by_outfit.get(o.public_id, []) %}
+        <figure class="piece">
+          <img src="{{ url_for('media', public_id=p.item_public_id) }}" alt="{{ p.item_name }}">
+          <figcaption>{{ p.item_name }}<br><span class="muted">{{ p.category_name }} · {{ p.colour }}</span></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </article>
+{% else %}
+  <p class="empty">No outfits yet.</p>
+{% endfor %}
+
+<p class="fine no-print">
+  Source: <code>v_outfit_details</code> plus a wear count from <code>WEAR_HISTORY</code>, filtered by the session user.
+</p>
+
+{% endblock %}

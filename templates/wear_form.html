@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Log a wear{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>Log what you wore</h1>
+    <p class="sub">One record updates the wear count of every piece in the outfit.</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+</div>
+
+{% if errors %}
+  <div class="flash flash-error"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form method="post" class="record-form narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="record-main">
+    <fieldset>
+      <legend>Wear record</legend>
+      <label>Outfit
+        <select name="outfit_id" required>
+          <option value="">Choose…</option>
+          {% for o in outfits %}
+            <option value="{{ o.public_id }}" {% if form.outfit_id == o.public_id %}selected{% endif %}>{{ o.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Date worn
+        <input type="date" name="worn_date" required max="{{ today }}"
+               value="{{ form.worn_date or today }}">
+        <small>Future dates are rejected by the application and by a database trigger.</small>
+      </label>
+      <label>Notes
+        <input name="notes" maxlength="255" placeholder="Optional"
+               value="{{ form.notes or '' }}">
+      </label>
+    </fieldset>
+  </div>
+  <div class="record-actions">
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">Save wear record</button>
+  </div>
+</form>
+
+{% endblock %}

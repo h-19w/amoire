@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Amoire{% endblock %} · Amoire</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">A</span> Amoire
+    </a>
+    {% if current_user() %}
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('table_list', table_name='clothing_item') }}">Closet</a>
+        <a href="{{ url_for('table_list', table_name='outfit') }}">Outfits</a>
+        <a href="{{ url_for('table_list', table_name='wear_history') }}">Wear log</a>
+        <a href="{{ url_for('report_wear') }}">Reports</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="who">{{ current_user().username }}</span>
+        <form method="post" action="{{ url_for('logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-sm" type="submit">Sign out</button>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="page {% block page_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <span>Amoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
+    <span>Course project · demo data</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

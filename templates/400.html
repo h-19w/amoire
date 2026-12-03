@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Request rejected{% endblock %}
+{% block content %}
+<div class="empty-page">
+  <p class="eyebrow">400</p>
+  <h1>That request was rejected.</h1>
+  <p class="lede">{{ message or 'The form was missing a security token or contained invalid data.' }}</p>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Back to your wardrobe</a>
+</div>
+{% endblock %}
