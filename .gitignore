@@ -1,0 +1,26 @@
+# Secrets and settings
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Real user uploads (demo_images/ is NOT ignored)
+uploads/
+
+# Database dumps and local data
+backup*.sql
+*.dump
+*.sqlite3
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
