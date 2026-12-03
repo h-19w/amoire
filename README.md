@@ -1,4 +1,4 @@
-### Amoire: A Wardrobe Planner 
+# Amoire: A Wardrobe Planner 
 
 A multi-user web application where each person uploads photos of their clothes, classifies them (category, colour, season, style, tags), combines items into outfits, and logs which outfit they wore on which day. The app then reports how often each item is worn.
 
@@ -16,7 +16,7 @@ Collaborators:
 
 
 
-# Features:
+### Features:
 Secure registration and login (hashed passwords, lockout after repeated failures, CSRF protection)
 Clothing items with photo upload, category, colour, season, style and tags
 Search and filter by name, colour, season, style and tags
@@ -28,7 +28,7 @@ A list view (continuous form) and a record view (single form) for every table
 Each user can only ever see and change their own data
 
 
-# Database:
+### Database:
 
 Six tables: USER, CATEGORY, CLOTHING_ITEM, OUTFIT, OUTFIT_ITEM, WEAR_HISTORY.
 
