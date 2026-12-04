@@ -1,0 +1,8 @@
+-- THIS IS A TEMPLATE, NOT A COMMAND TO EXECUTE UNEDITED.
+-- DBA must choose a NEW password and preferably store it in .env (never commit it).
+-- Execute as a privileged DBA once, after schema.sql.
+-- Never put real credentials in version control or screenshots.
+-- CREATE USER 'amoire_app'@'localhost' IDENTIFIED BY '<SET-A-STRONG-UNIQUE-PASSWORD>';
+-- GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE ON amoire.* TO 'amoire_app'@'localhost';
+-- SHOW GRANTS FOR 'amoire_app'@'localhost';
+-- NOTE: No CREATE/ALTER/DROP/GRANT privileges. Use DB admin to install schema/views/triggers.

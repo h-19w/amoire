@@ -1,0 +1,38 @@
+{
+  "project": "Amoire Wardrobe Planner / CPS3740 Member A",
+  "public_data_source": "https://huggingface.co/datasets/mecha2019/fashion-product-images-small",
+  "original_reference": "https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small",
+  "metadata_fields_sourced": [
+    "source_product_id",
+    "articleType",
+    "baseColour",
+    "season",
+    "usage",
+    "productDisplayName",
+    "subCategory"
+  ],
+  "transformation": {
+    "Fall": "Autumn (to match database CHECK)"
+  },
+  "records_transcribed": 24,
+  "not_in_source": [
+    "owner",
+    "username",
+    "email",
+    "wear_date",
+    "outfit associations",
+    "price",
+    "image_path"
+  ],
+  "unsupported_fields": "All unsupported fields are NULL or transparent TEST_ONLY fixture values.",
+  "source_image_note": "demo_images/ files in original GitHub ZIP have no verified product ID mapping; seed sets image_path=NULL.",
+  "data_status": {
+    "category": "category labels from source + grouping kind",
+    "clothing_item": "sourced product facts assigned to fictional demo accounts",
+    "user": "DEMO-only generated fixtures",
+    "outfit": "DEMO-only generated fixtures",
+    "outfit_item": "DEMO-only generated fixtures",
+    "wear_history": "DEMO-only generated fixtures"
+  },
+  "validation": "SQL syntax/design reviewed but no MySQL service available in the execution environment; screenshots and run tests remain local tasks."
+}

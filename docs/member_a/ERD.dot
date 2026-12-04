@@ -1,0 +1,18 @@
+digraph G {
+ rankdir=LR; graph [fontname="Arial",pad="0.25",nodesep="0.65",ranksep="1.1",bgcolor="white"];
+ node [shape=record,fontname="Arial",fontsize=10,color="#222222",style="rounded"];
+ edge [color="#333333",fontname="Arial",fontsize=9,arrowsize=0.6];
+ user [label="{USER|PK user_id\lUQ public_id\lUQ username, email\lpassword_hash\lrole, failed_login_count\llocked_until, created_at\l}"];
+ category [label="{CATEGORY|PK category_id\lUQ name\lkind\l}"];
+ clothing_item [label="{CLOTHING_ITEM|PK item_id\lUQ public_id\lFK user_id, category_id\lname, colour, season, style, tags\limage_path, price, wear_count\lsource_product_id, source_dataset_url\l}"];
+ outfit [label="{OUTFIT|PK outfit_id\lUQ public_id\lFK user_id\lname, occasion, created_at\l}"];
+ outfit_item [label="{OUTFIT_ITEM|PK/FK outfit_id\lPK/FK item_id\l}"];
+ wear_history [label="{WEAR_HISTORY|PK wear_id\lUQ public_id\lFK user_id\lFK (outfit_id,user_id)\lworn_date, notes\l}"];
+ user -> clothing_item [label="1 : N"];
+ category -> clothing_item [label="1 : N"];
+ user -> outfit [label="1 : N"];
+ outfit -> outfit_item [label="1 : N"];
+ clothing_item -> outfit_item [label="1 : N"];
+ outfit -> wear_history [label="1 : N"];
+ user -> wear_history [label="1 : N"];
+}
