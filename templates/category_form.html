@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit category' if category else 'New category' }}{% endblock %}
+{% block content %}
+
+<div class="page-head">
+  <div>
+    <h1>{{ 'Edit category' if category else 'Add a category' }}</h1>
+    <p class="sub">Categories are shared by every user, so only an administrator can change them.</p>
+  </div>
+</div>
+
+{% if errors %}
+  <div class="flash flash-error">
+    <strong>Please fix {{ errors|length }} thing{{ '' if errors|length == 1 else 's' }}:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" class="record-form narrow" data-validate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="record-main">
+    <fieldset>
+      <legend>Category</legend>
+
+      <label>Name
+        <input name="name" required maxlength="40" data-required
+               value="{{ form.name or (category.name if category else '') }}">
+        <small>Must be unique across every user, for example “Trousers”.</small>
+      </label>
+
+      <label>Kind
+        <div class="chips">
+          {% set current_kind = form.kind or (category.kind if category else '') %}
+          {% for k in kinds %}
+            <label class="chip">
+              <input type="radio" name="kind" value="{{ k }}" {% if current_kind == k %}checked{% endif %} required>
+              <span>{{ k }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        <small>Used to group items in the reports.</small>
+      </label>
+    </fieldset>
+  </div>
+
+  <div class="record-actions">
+    <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='category') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if category else 'Save category' }}</button>
+  </div>
+</form>
+
+{% endblock %}

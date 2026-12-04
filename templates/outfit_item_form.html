@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit outfit piece' if link else 'Add an outfit piece' }}{% endblock %}
+{% block content %}
+
+{# The record form for the OUTFIT_ITEM table itself. The friendlier way to
+   build an outfit is outfit_form.html; this page exists so that every table
+   has its own single-record screen, as the brief requires. #}
+
+<div class="page-head">
+  <div>
+    <h1>{{ 'Edit outfit piece' if link else 'Add an outfit piece' }}</h1>
+    <p class="sub">Links one item to one outfit. Both must belong to you.</p>
+  </div>
+</div>
+
+{% if errors %}
+  <div class="flash flash-error">
+    <strong>Please fix {{ errors|length }} thing{{ '' if errors|length == 1 else 's' }}:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" class="record-form narrow" data-validate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="record-main">
+    <fieldset>
+      <legend>Link</legend>
+
+      <label>Outfit
+        <select name="outfit_id" required data-required>
+          <option value="">Choose an outfit…</option>
+          {% set current_outfit = form.outfit_id or (link.outfit_public_id if link else '') %}
+          {% for o in outfits %}
+            <option value="{{ o.public_id }}" {% if current_outfit == o.public_id %}selected{% endif %}>{{ o.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Clothing item
+        <select name="item_id" required data-required>
+          <option value="">Choose an item…</option>
+          {% set current_item = form.item_id or (link.item_public_id if link else '') %}
+          {% for it in items %}
+            <option value="{{ it.public_id }}" {% if current_item == it.public_id %}selected{% endif %}>{{ it.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <p class="fine">
+        The pair is the primary key, so an item can only appear once in the same
+        outfit. The database trigger also rejects a pair whose owner differs.
+      </p>
+    </fieldset>
+  </div>
+
+  <div class="record-actions">
+    <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='outfit_item') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if link else 'Save link' }}</button>
+  </div>
+</form>
+
+{% endblock %}

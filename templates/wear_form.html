@@ -7,14 +7,13 @@
     <h1>Log what you wore</h1>
     <p class="sub">One record updates the wear count of every piece in the outfit.</p>
   </div>
-  <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
 </div>
 
 {% if errors %}
   <div class="flash flash-error"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
 {% endif %}
 
-<form method="post" class="record-form narrow">
+<form method="post" class="record-form narrow" data-validate>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="record-main">
     <fieldset>

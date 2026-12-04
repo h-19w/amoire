@@ -7,7 +7,6 @@
     <h1>{{ 'Edit outfit' if outfit else 'Build an outfit' }}</h1>
     <p class="sub">Pick from your own closet. Only your items are listed.</p>
   </div>
-  <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='outfit') }}">Cancel</a>
 </div>
 
 {% if errors %}
@@ -16,7 +15,7 @@
   </div>
 {% endif %}
 
-<form method="post" class="record-form">
+<form method="post" class="record-form" data-validate>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
   <div class="record-main">

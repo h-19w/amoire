@@ -7,7 +7,6 @@
     <h1>{{ 'Edit item' if item else 'Add a clothing item' }}</h1>
     <p class="sub">Photo, category, colour and season are required. The rest can wait.</p>
   </div>
-  <a class="btn btn-ghost" href="{{ url_for('table_list', table_name='clothing_item') }}">Cancel</a>
 </div>
 
 {% if errors %}
@@ -17,7 +16,7 @@
   </div>
 {% endif %}
 
-<form method="post" enctype="multipart/form-data" class="record-form">
+<form method="post" enctype="multipart/form-data" class="record-form" data-validate>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
   <div class="record-main">

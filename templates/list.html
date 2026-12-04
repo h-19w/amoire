@@ -14,9 +14,29 @@
 
 <form class="filterbar" method="get">
   <input type="search" name="q" value="{{ q }}" placeholder="Search {{ meta.title|lower }}…">
-  <button class="btn" type="submit">Search</button>
-  {% if q %}<a class="btn btn-ghost" href="{{ url_for('table_list', table_name=table_name) }}">Clear</a>{% endif %}
+  {% for f in meta.filters or [] %}
+    <select name="{{ f.name }}" aria-label="Filter by {{ f.label }}">
+      <option value="">All {{ f.label }}</option>
+      {% for option in f.options %}
+        <option value="{{ option }}" {% if request.args.get(f.name) == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>
+  {% endfor %}
+  <button class="btn" type="submit">Apply</button>
+  {% if q or request.args.get('season') or request.args.get('colour') or request.args.get('style') %}
+    <a class="btn btn-ghost" href="{{ url_for('table_list', table_name=table_name) }}">Clear</a>
+  {% endif %}
 </form>
+
+{% if q or request.args.get('season') or request.args.get('colour') or request.args.get('style') %}
+  <div class="active-filters">
+    <span class="muted">Filtering:</span>
+    {% if q %}<span class="pill">search “{{ q }}”</span>{% endif %}
+    {% for f in meta.filters or [] %}
+      {% if request.args.get(f.name) %}<span class="pill">{{ f.label }}: {{ request.args.get(f.name) }}</span>{% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
 
 {% if meta.view == 'grid' %}
   <div class="grid">

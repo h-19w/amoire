@@ -289,7 +289,7 @@ table.mini tr:last-child td { border-bottom: 0; }
 .record-main fieldset:last-child, .record-side fieldset:last-child { margin-bottom: 0; }
 .record-actions {
   grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px;
-  position: sticky; bottom: 0; padding: 14px 0; background: linear-gradient(180deg, transparent, var(--paper) 40%);
+  padding: 6px 0 0; margin-top: -6px;
 }
 .preview { width: 100%; border-radius: var(--radius); margin-bottom: 12px; display: block; }
 .dropzone {
@@ -299,7 +299,18 @@ table.mini tr:last-child td { border-bottom: 0; }
   font-size: 13px; color: var(--ink-2);
 }
 .dropzone:hover { border-color: var(--accent); color: var(--accent-d); }
-.dropzone input[type="file"] { font-size: 12px; width: 100%; }
+.dropzone { position: relative; }
+.dropzone input[type="file"] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+.file-btn {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 7px 16px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 500;
+}
+.dropzone:hover .file-btn { border-color: var(--accent); color: var(--accent-d); }
+.file-name { font-size: 12px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- table links ---------- */
 .table-links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -354,6 +365,28 @@ table.mini tr:last-child td { border-bottom: 0; }
   max-width: 1120px; margin: 0 auto; padding: 24px 28px 40px;
   display: flex; justify-content: space-between;
   color: var(--ink-2); font-size: 12px; border-top: 1px solid var(--line);
+}
+
+
+/* ---------- filters and validation ---------- */
+.filterbar select {
+  padding: 10px 14px; min-height: 42px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 14px;
+}
+.filterbar select:focus { outline: none; border-color: var(--accent); }
+.active-filters {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: -8px 0 18px; font-size: 13px;
+}
+.field-error {
+  display: block; margin-top: 5px;
+  font-size: 12px; font-weight: 500; color: var(--danger);
+}
+input.is-invalid, select.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(155, 50, 38, .10);
 }
 
 /* ---------- responsive ---------- */

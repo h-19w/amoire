@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Your account{% endblock %}
+{% block content %}
+
+{# The single-record form for the APP_USER table: your own row.
+   Role, user_id and created_at are shown but never editable. #}
+
+<div class="page-head">
+  <div>
+    <h1>Your account</h1>
+    <p class="sub">The record in APP_USER that belongs to you.</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Back</a>
+</div>
+
+{% if errors %}
+  <div class="flash flash-error">
+    <strong>Please fix {{ errors|length }} thing{{ '' if errors|length == 1 else 's' }}:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<form method="post" class="record-form narrow" data-validate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="record-main">
+    <fieldset>
+      <legend>Identity</legend>
+
+      <label>Username
+        <input value="{{ profile.username }}" disabled>
+        <small>Read-only. Changing it would break the uniqueness guarantee other records rely on.</small>
+      </label>
+
+      <label>Email
+        <input name="email" type="email" required data-required
+               value="{{ form.email or profile.email }}">
+      </label>
+
+      <label>Role
+        <input value="{{ profile.role }}" disabled>
+        <small>Only an administrator can change a role, and never through this form.</small>
+      </label>
+
+      <label>Member since
+        <input value="{{ profile.created_at }}" disabled>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Change password</legend>
+
+      <label>Current password
+        <input name="current_password" type="password" autocomplete="current-password">
+      </label>
+
+      <div class="row">
+        <label>New password
+          <input name="new_password" type="password" autocomplete="new-password" minlength="10">
+          <small>At least 10 characters. Leave both fields empty to keep the current one.</small>
+        </label>
+        <label>Repeat new password
+          <input name="repeat_password" type="password" autocomplete="new-password" minlength="10">
+        </label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="record-actions">
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+  </div>
+</form>
+
+{% endblock %}
