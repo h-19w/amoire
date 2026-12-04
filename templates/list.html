@@ -28,6 +28,12 @@
           <span class="tile-meta">{{ r.colour }} · {{ r.season }}</span>
           <span class="tile-badge">{{ r.wear_count }} wears</span>
         </a>
+        {% if meta.delete_route %}
+          <form method="post" action="{{ url_for(meta.delete_route, public_id=r.public_id) }}" class="tile-delete" onsubmit="return confirm('Delete this record? This cannot be undone.');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-xs btn-danger" type="submit">Delete</button>
+          </form>
+        {% endif %}
       </div>
     {% endfor %}
   </div>
