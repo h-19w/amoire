@@ -91,7 +91,7 @@ code { background: #F1EBE2; padding: 1px 5px; border-radius: 4px; font-size: .88
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .card-head h2 { margin: 0; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .two-col > .card { margin-bottom: 20px; }
 
 /* ---------- buttons ---------- */

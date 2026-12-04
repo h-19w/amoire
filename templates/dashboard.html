@@ -18,8 +18,13 @@
   </div>
   <div class="kpi">
     <span class="kpi-l">Cost / wear</span>
-    <span class="kpi-n">${{ '%.2f'|format(kpi.cost_per_wear or 0) }}</span>
-    <span class="kpi-h">average across worn items</span>
+    {% if kpi.cost_per_wear %}
+      <span class="kpi-n">${{ '%.2f'|format(kpi.cost_per_wear) }}</span>
+      <span class="kpi-h">average across worn items</span>
+    {% else %}
+      <span class="kpi-n">&mdash;</span>
+      <span class="kpi-h">nothing worn yet</span>
+    {% endif %}
   </div>
   <div class="kpi">
     <span class="kpi-l">Not worn in 90 days</span>
