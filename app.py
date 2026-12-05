@@ -361,9 +361,8 @@ def dashboard():
     ) or {}
     for key in ("total_items", "worn_items", "total_wears"):
         kpi[key] = kpi.get(key) or 0
-    cost = one("SELECT AVG(price / NULLIF(wear_count,0)) AS cost_per_wear FROM clothing_item "
-               "WHERE user_id = %s AND wear_count > 0", (uid,))
-    kpi["cost_per_wear"] = cost["cost_per_wear"] if cost else None
+    outfits = one("SELECT COUNT(*) AS n FROM outfit WHERE user_id = %s", (uid,))
+    kpi["total_outfits"] = outfits["n"] if outfits else 0
     util = int(100 * kpi["worn_items"] / kpi["total_items"]) if kpi["total_items"] else 0
     dormant = all_rows(
         "SELECT ci.public_id, ci.name, ci.image_path, s.last_worn, "
@@ -947,6 +946,22 @@ def profile(public_id=None):
                 errors.append("Unable to use that email address.")
     profile_data.pop("password_hash", None)
     return render_template("profile_form.html", profile=profile_data, errors=errors, form=form)
+
+
+@app.get("/assets/demo/<path:filename>")
+def demo_asset(filename):
+    """Public images for the landing page only.
+
+    Separate from /media, which is the authenticated route for a user's own
+    photographs. This one can only ever reach the shipped demo set, and only
+    names that match the pattern, so it cannot be used to walk the disk.
+    """
+    if not re.fullmatch(r"(cut/)?item_[0-9]{2}\.(jpg|webp)", filename):
+        abort(404)
+    target = (DEMO_ROOT / filename).resolve()
+    if DEMO_ROOT not in target.parents or not target.is_file():
+        abort(404)
+    return send_file(target, conditional=True, max_age=3600)
 
 
 @app.get("/media/<public_id>")

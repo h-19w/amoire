@@ -7,7 +7,6 @@
     <h1>Good to see you, {{ current_user().username }}.</h1>
     <p class="sub">Here is what your wardrobe is doing right now.</p>
   </div>
-  <a class="btn btn-primary" href="{{ url_for('item_new') }}">+ Add item</a>
 </div>
 
 <div class="kpi-strip">
@@ -17,17 +16,9 @@
     <span class="kpi-h">{{ kpi.worn_items or 0 }} of {{ kpi.total_items or 0 }} items worn at least once</span>
   </div>
   <div class="kpi">
-    <span class="kpi-l">Cost / wear</span>
-    {% if kpi.cost_per_wear %}
-      <span class="kpi-n">${{ '%.2f'|format(kpi.cost_per_wear) }}</span>
-      <span class="kpi-h">average across worn items</span>
-    {% elif kpi.worn_items %}
-      <span class="kpi-n">&mdash;</span>
-      <span class="kpi-h">no prices recorded</span>
-    {% else %}
-      <span class="kpi-n">&mdash;</span>
-      <span class="kpi-h">nothing worn yet</span>
-    {% endif %}
+    <span class="kpi-l">Pieces in the closet</span>
+    <span class="kpi-n">{{ kpi.total_items or 0 }}</span>
+    <span class="kpi-h">{{ kpi.total_outfits or 0 }} outfits built from them</span>
   </div>
   <div class="kpi">
     <span class="kpi-l">Not worn in 90 days</span>
