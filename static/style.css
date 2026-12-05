@@ -39,7 +39,7 @@
   --accent:     #C8FF00;
   --on-accent:  #0B0D10;
   --accent-ink: #C8FF00;
-  --brand:      #A9B8A8;
+  --brand:      #D3E2CE;
   --danger:     #F08A80;
   --good:       #7BBE9A;
   --shadow:     0 12px 32px rgba(0, 0, 0, .5);
@@ -1283,3 +1283,29 @@ table.data thead,
 }
 .report-table { border: 0 !important; border-radius: 0 !important; overflow: visible !important; }
 table.data thead th { border-bottom: 1px solid var(--ink) !important; padding-bottom: 10px !important; }
+
+/* the head row needed air: it was sitting on the rule */
+table.data thead th { padding-top: 6px !important; padding-bottom: 14px !important; }
+table.data tbody tr:first-child td { padding-top: 16px; }
+
+/* night: controls and charts need more separation than daylight does */
+[data-theme="night"] .btn,
+[data-theme="night"] .gh-btn,
+[data-theme="night"] .theme-toggle,
+[data-theme="night"] .wx-chip,
+[data-theme="night"] .wx-icon,
+[data-theme="night"] .month-nav .btn {
+  background: rgba(255, 255, 255, .10) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  color: var(--paper) !important;
+}
+[data-theme="night"] .btn:hover { background: rgba(255, 255, 255, .16) !important; }
+[data-theme="night"] .btn-primary,
+[data-theme="night"] .btn-accent {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+[data-theme="night"] .bar-track rect:first-child { fill: rgba(255, 255, 255, .14); }
+[data-theme="night"] .bar-track rect:last-child { fill: var(--accent); }
+[data-theme="night"] .fine, [data-theme="night"] .muted { color: rgba(255, 255, 255, .55); }
