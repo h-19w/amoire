@@ -427,6 +427,74 @@ def dashboard():
                            most_worn=most_worn, closet=closet, outfit_today=outfit_today)
 
 
+@app.get("/reports/insights")
+@login_required
+def report_insights():
+    """The month at a glance, plus what the wardrobe is actually made of.
+
+    Read-only: wear_history for the calendar, category and colour for the
+    two distributions. Nothing here writes.
+    """
+    uid = current_user()["user_id"]
+
+    today = date.today()
+    raw = request.args.get("m", "")
+    try:
+        year, month = (int(part) for part in raw.split("-"))
+        first = date(year, month, 1)
+    except (ValueError, TypeError):
+        first = today.replace(day=1)
+        year, month = first.year, first.month
+
+    # the grid starts on the Monday on or before the first of the month
+    lead = first.weekday()
+    start = first - timedelta(days=lead)
+    days = []
+    for week in range(6):
+        row = []
+        for offset in range(7):
+            day = start + timedelta(days=week * 7 + offset)
+            row.append(day)
+        days.append(row)
+    last = days[-1][-1]
+
+    wears = all_rows(
+        "SELECT wh.worn_date AS day, COUNT(*) AS times, GROUP_CONCAT(o.name SEPARATOR ', ') AS outfits "
+        "FROM wear_history wh JOIN outfit o ON o.outfit_id = wh.outfit_id AND o.user_id = wh.user_id "
+        "WHERE wh.user_id = %s AND wh.worn_date BETWEEN %s AND %s "
+        "GROUP BY wh.worn_date", (uid, start, last)
+    )
+    by_day = {}
+    for row in wears:
+        key = row["day"]
+        by_day[key if isinstance(key, date) else date.fromisoformat(str(key))] = row
+
+    categories = all_rows(
+        "SELECT c.name AS label, COUNT(*) AS n FROM clothing_item ci "
+        "JOIN category c ON c.category_id = ci.category_id "
+        "WHERE ci.user_id = %s GROUP BY c.name ORDER BY n DESC, c.name", (uid,)
+    )
+    colours = all_rows(
+        "SELECT COALESCE(NULLIF(ci.colour, ''), 'Unrecorded') AS label, COUNT(*) AS n "
+        "FROM clothing_item ci WHERE ci.user_id = %s GROUP BY label ORDER BY n DESC, label", (uid,)
+    )
+
+    in_month = {"times": 0, "days": 0}
+    for day, entry in by_day.items():
+        if first.month == day.month and first.year == day.year:
+            in_month["times"] += entry["times"]
+            in_month["days"] += 1
+    return render_template(
+        "report_insights.html",
+        days=days, month_label=first.strftime("%B %Y"), month_key=f"{year:04d}-{month:02d}",
+        prev_key=(first - timedelta(days=1)).strftime("%Y-%m"),
+        next_key=(first + timedelta(days=1)).replace(day=1).strftime("%Y-%m"),
+        by_day=by_day, first=first, month=month, today=today,
+        days_worn=in_month["days"], total_wears=in_month["times"],
+        categories=categories, colours=colours,
+    )
+
+
 @app.route("/login", methods=["GET", "POST"])
 @limiter.limit("10 per minute")
 @limiter.limit("5 per 15 minutes", key_func=lambda: get_remote_address() + ":" + request.form.get("username", "")[:50].lower())

@@ -216,7 +216,8 @@
   gap: clamp(28px, 5vw, 80px);
   align-items: start;
 }
-.foot-brand .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.foot-brand .logo { display: flex; align-items: center; gap: 10px; color: var(--brand); }
+.foot-brand .logo .brand-word { font-size: 19px; }
 .foot-brand .logo svg { flex: 0 0 auto; }
 .foot-brand p { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); max-width: 26ch; line-height: 1.6; }
 .foot-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }

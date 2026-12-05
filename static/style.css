@@ -14,6 +14,7 @@
   --accent:     #C8FF00;
   --on-accent:  #0B0D10;
   --accent-ink: #5F7A00;
+  --brand:      #8F9F92;
   --danger:     #B3261E;
   --good:       #1E7A46;
 
@@ -36,6 +37,7 @@
   --accent:     #C8FF00;
   --on-accent:  #0B0D10;
   --accent-ink: #C8FF00;
+  --brand:      #A9B8A8;
   --danger:     #F08A80;
   --good:       #7BBE9A;
   --shadow:     0 12px 32px rgba(0, 0, 0, .5);
@@ -77,10 +79,15 @@ code { background: #F1EBE2; padding: 1px 5px; border-radius: 4px; font-size: .88
   position: sticky; top: 0; z-index: 30;
 }
 .brand {
-  display: flex; align-items: center; gap: 9px;
-  font-weight: 700; font-size: 16px; letter-spacing: -.02em;
-  color: var(--ink); margin-right: 6px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--brand); margin-right: 6px;
 }
+.brand-word {
+  font-family: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--brand);
+}
+.brand-seal { flex: 0 0 auto; color: var(--brand); }
 .brand:hover { text-decoration: none; }
 .brand-mark {
   width: 26px; height: 26px; border-radius: 8px;
@@ -603,4 +610,51 @@ input.is-invalid, select.is-invalid {
     content: attr(data-label); color: var(--ink-2); font-size: 12px;
     text-align: left; flex: 0 0 auto;
   }
+}
+
+/* ---------- insights: calendar ---------- */
+.month-nav { display: flex; gap: 8px; }
+.cal {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 4px; border-top: 1px solid var(--line); padding-top: 12px;
+}
+.cal-head {
+  font-size: 11px; color: var(--ink-2); padding: 0 0 6px 2px; font-weight: 600;
+}
+.cal-day {
+  position: relative; min-height: 64px; border-radius: 12px;
+  padding: 8px 9px; background: var(--panel);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.cal-out { background: transparent; }
+.cal-out .cal-n { color: var(--line); }
+.cal-n { font-size: 12px; color: var(--ink-2); }
+.cal-today { outline: 2px solid var(--ink); outline-offset: -2px; }
+.cal-worn .cal-n { color: var(--ink); font-weight: 600; }
+.cal-dot {
+  align-self: flex-start; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: var(--pill); background: var(--accent); color: var(--on-accent);
+  font-size: 11px; font-weight: 700; display: grid; place-items: center;
+}
+.cal-tip {
+  position: absolute; left: 8px; right: 8px; bottom: -6px; z-index: 5;
+  transform: translateY(100%);
+  background: var(--ink); color: var(--paper); font-size: 11px; line-height: 1.45;
+  padding: 7px 9px; border-radius: 8px; opacity: 0; pointer-events: none;
+  transition: opacity .15s ease;
+}
+.cal-day:hover .cal-tip { opacity: 1; }
+
+/* ---------- insights: distribution bars ---------- */
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 7.5rem 1fr 2rem; gap: 12px; align-items: center; }
+.bar-label { font-size: 12.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { width: 100%; height: 8px; display: block; }
+.bar-n { font-size: 12px; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px) {
+  .cal-day { min-height: 48px; padding: 6px; }
+  .cal-tip { display: none; }
+  .bar-row { grid-template-columns: 6rem 1fr 1.6rem; gap: 8px; }
+  .month-nav { flex-wrap: wrap; }
 }
