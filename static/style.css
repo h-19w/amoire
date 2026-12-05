@@ -287,7 +287,8 @@ legend {
   transition: transform .16s ease, box-shadow .16s ease;
 }
 .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
-.tile img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #EFE9DF; }
+.tile img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: contain; padding: 10px;
+            background: var(--panel); border-radius: 16px; }
 .tile-name { display: block; padding: 10px 12px 2px; font-size: 14px; font-weight: 500; color: var(--ink); }
 .tile-meta { display: block; padding: 0 12px 12px; font-size: 12px; color: var(--ink-2); }
 .tile-badge {
@@ -307,14 +308,15 @@ legend {
 .pick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .pick { position: relative; cursor: pointer; }
 .pick input { position: absolute; top: 8px; left: 8px; width: 18px; height: 18px; accent-color: var(--accent); }
-.pick img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); background: #EFE9DF; }
+.pick img { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 8px;
+            border-radius: var(--radius); background: var(--panel); }
 .pick span { display: block; font-size: 12px; margin-top: 5px; color: var(--ink-2); }
 .pick input:checked ~ img { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 /* ---------- bars ---------- */
 .bar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .bar-list li { display: grid; grid-template-columns: 1fr 90px 32px; align-items: center; gap: 10px; font-size: 14px; }
-.bar { display: block; height: 6px; background: #EFE9DF; border-radius: 999px; overflow: hidden; }
+.bar { display: block; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar > span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; }
 /* width buckets keep the strict CSP: no inline styles anywhere */
 .bar > span.w-0{width:0%}
@@ -350,7 +352,7 @@ table.data th {
 }
 table.data td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 table.data tr:last-child td { border-bottom: 0; }
-table.data tbody tr:hover { background: #FCFAF6; }
+table.data tbody tr:hover { background: var(--panel); }
 table.data .num { text-align: right; }
 table.data .actions { text-align: right; white-space: nowrap; }
 table.data .actions .btn { border-radius: var(--pill); margin-left: 6px; }
@@ -387,7 +389,7 @@ table.mini tr:last-child td { border-bottom: 0; }
 .dropzone {
   display: grid; place-items: center; gap: 6px; padding: 26px 16px;
   border: 1.5px dashed var(--line); border-radius: var(--radius);
-  background: #FCFAF6; cursor: pointer; text-align: center;
+  background: var(--panel); cursor: pointer; text-align: center;
   font-size: 13px; color: var(--ink-2);
 }
 .dropzone:hover { border-color: var(--accent); color: var(--accent-ink); }
@@ -445,7 +447,8 @@ table.mini tr:last-child td { border-bottom: 0; }
 .outfit-card-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
 .outfit-pieces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .piece { margin: 0; }
-.piece img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; background: #EFE9DF; }
+.piece img { width: 100%; aspect-ratio: 4/5; object-fit: contain; padding: 8px;
+             border-radius: 12px; background: var(--panel); }
 .piece figcaption { font-size: 12px; margin-top: 6px; line-height: 1.35; }
 
 /* ---------- empty page ---------- */
