@@ -198,15 +198,16 @@ def owned_item_ids(public_ids):
     return result
 
 
-def _border_is_white(image, minimum=232, spread_limit=40):
-    """True when the frame edge is nearly uniform and light.
+def _border_is_white(image, light=235, minimum_fraction=0.55):
+    """True when most of the frame edge is light.
 
-    Only a white-background photograph can be cut by flood fill; a picture of
-    a garment on a chair or held up against a room must be stored as it is.
+    A plain average is not enough: a garment rotated on the sheet reaches the
+    edge and drags the spread down, so this looks at what share of the border
+    is light instead. A photograph with a table or a wall behind it fails here.
     """
     rgb = image.convert("RGB")
     w, h = rgb.size
-    step = max(1, min(w, h) // 64)
+    step = max(1, min(w, h) // 96)
     samples = []
     for x in range(0, w, step):
         samples.append(rgb.getpixel((x, 0)))
@@ -214,17 +215,18 @@ def _border_is_white(image, minimum=232, spread_limit=40):
     for y in range(0, h, step):
         samples.append(rgb.getpixel((0, y)))
         samples.append(rgb.getpixel((w - 1, y)))
-    brightness = [(r + g + b) / 3 for r, g, b in samples]
-    average = sum(brightness) / len(brightness)
-    return average >= minimum and (max(brightness) - min(brightness)) <= spread_limit
+    brightness = sorted((r + g + b) / 3 for r, g, b in samples)
+    median = brightness[len(brightness) // 2]
+    share_light = sum(1 for value in brightness if value >= light) / len(brightness)
+    return median >= 225 and share_light >= minimum_fraction
 
 
 def cut_out_background(image):
-    """Remove the white connected to the frame edge, return RGBA or None.
+    """Remove the light background connected to the frame edge; RGBA or None.
 
-    Not AI segmentation: the background is found by flooding inward from the
-    border, so white inside the garment survives and the soft edge survives
-    because the mask is blurred by a fraction of a pixel.
+    Not AI segmentation: the background is found by flooding inward from every
+    light border pixel, so white inside the garment survives and a garment that
+    touches the edge only blocks that one side.
     """
     from PIL import ImageChops, ImageDraw, ImageFilter
 
@@ -232,10 +234,21 @@ def cut_out_background(image):
     w, h = rgb.size
     sentinel = (255, 0, 255)
     work = rgb.copy()
-    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1),
-               (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
-        if work.getpixel(xy) != sentinel:
-            ImageDraw.floodfill(work, xy, sentinel, thresh=32)
+
+    seeds = []
+    step = max(1, min(w, h) // 64)
+    for x in range(0, w, step):
+        seeds += [(x, 0), (x, h - 1)]
+    for y in range(0, h, step):
+        seeds += [(0, y), (w - 1, y)]
+
+    for xy in seeds:
+        pixel = work.getpixel(xy)
+        if pixel == sentinel:
+            continue
+        if sum(pixel) / 3 < 225:
+            continue
+        ImageDraw.floodfill(work, xy, sentinel, thresh=26)
 
     difference = ImageChops.difference(work, Image.new("RGB", (w, h), sentinel)).convert("L")
     alpha = difference.point(lambda value: 0 if value == 0 else 255)
