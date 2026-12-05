@@ -21,6 +21,9 @@
     {% if kpi.cost_per_wear %}
       <span class="kpi-n">${{ '%.2f'|format(kpi.cost_per_wear) }}</span>
       <span class="kpi-h">average across worn items</span>
+    {% elif kpi.worn_items %}
+      <span class="kpi-n">&mdash;</span>
+      <span class="kpi-h">no prices recorded</span>
     {% else %}
       <span class="kpi-n">&mdash;</span>
       <span class="kpi-h">nothing worn yet</span>
