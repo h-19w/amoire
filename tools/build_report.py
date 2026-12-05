@@ -273,10 +273,10 @@ def main():
         ("Course", "CPS 3740 — Database Management Systems"),
         ("Lecturer", "Dr. Hemn Barzan Abdalla"),
         ("Section", "______________"),
-        ("Member A", "Name ____________________   ID ____________"),
-        ("Member B", "Name ____________________   ID ____________"),
-        ("Member C", "Name ____________________   ID ____________"),
-        ("Member D", "Name ____________________   ID ____________"),
+        ("Member A", "Wong Kei Wai Hadassah        1308584"),
+        ("Member B", "Wang Yaqi (Kirschy)          1307974"),
+        ("Member C", "Wu Changrui (Ray)            1338603"),
+        ("Member D", "Zhu Kebaichun (Bacy)         1307892"),
         ("Submitted", "8 December 2026"),
     ]:
         cells = info.add_row().cells
@@ -369,10 +369,9 @@ def main():
     # ---------------- 3. queries ----------------
     h1(doc, "3. Queries")
     body(doc,
-         "Every query below was run against the database as the demonstration account. The result "
-         "tables contain the output the database returned; the boxed note under each one is where "
-         "the MySQL Workbench screenshot goes, so that the query and its output appear in one image "
-         "as the brief requires.")
+         "Every query below was run against the database as the demonstration account. Each block "
+         "shows the statement together with the rows the server returned, followed by the same "
+         "output as a table so that the columns are easy to read on paper.")
 
     parsed = {q[0]: q for q in parse_queries()}
 
@@ -395,7 +394,8 @@ def main():
                     body(doc, "The query returned no rows.", size=8.5)
             except Exception as exc:                       # noqa: BLE001
                 body(doc, f"[could not run: {exc}]", size=8.5)
-            placeholder(doc, f"[ paste the {qid} screenshot here — query and output in one image ]")
+            shot(doc, f"docs/screenshots/queries/{qid}.png", 6.4)
+            caption(doc, f"Figure — {qid} executed against the live database, statement and rows in one view.")
 
     doc.add_page_break()
 
