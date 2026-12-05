@@ -198,6 +198,119 @@ def owned_item_ids(public_ids):
     return result
 
 
+def _border_is_white(image, light=235, minimum_fraction=0.55):
+    """True when most of the frame edge is light.
+
+    A plain average is not enough: a garment rotated on the sheet reaches the
+    edge and drags the spread down, so this looks at what share of the border
+    is light instead. A photograph with a table or a wall behind it fails here.
+    """
+    rgb = image.convert("RGB")
+    w, h = rgb.size
+    step = max(1, min(w, h) // 96)
+    samples = []
+    for x in range(0, w, step):
+        samples.append(rgb.getpixel((x, 0)))
+        samples.append(rgb.getpixel((x, h - 1)))
+    for y in range(0, h, step):
+        samples.append(rgb.getpixel((0, y)))
+        samples.append(rgb.getpixel((w - 1, y)))
+    brightness = sorted((r + g + b) / 3 for r, g, b in samples)
+    median = brightness[len(brightness) // 2]
+    share_light = sum(1 for value in brightness if value >= light) / len(brightness)
+    return median >= 225 and share_light >= minimum_fraction
+
+
+def cut_out_background(image):
+    """Remove the light background connected to the frame edge; RGBA or None.
+
+    Not segmentation: the background is found by flooding inward from every
+    light border pixel, so white inside a dark garment survives and a piece
+    that touches the edge only blocks that one side.
+
+    The light rim a cut-out usually keeps is handled explicitly - the edge
+    band is decontaminated against the white backdrop, the whole frame goes
+    through a median to drop isolated specks, and the alpha is pulled one
+    pixel inward before it is feathered.
+    """
+    from PIL import ImageChops, ImageDraw, ImageFilter
+
+    rgb = image.convert("RGB")
+    w, h = rgb.size
+    sentinel = (255, 0, 255)
+    work = rgb.copy()
+
+    seeds = []
+    step = max(1, min(w, h) // 64)
+    for x in range(0, w, step):
+        seeds += [(x, 0), (x, h - 1)]
+    for y in range(0, h, step):
+        seeds += [(0, y), (w - 1, y)]
+
+    for xy in seeds:
+        pixel = work.getpixel(xy)
+        if pixel == sentinel or sum(pixel) / 3 < 225:
+            continue
+        ImageDraw.floodfill(work, xy, sentinel, thresh=16)
+
+    difference = ImageChops.difference(work, Image.new("RGB", (w, h), sentinel)).convert("L")
+    alpha = difference.point(lambda value: 0 if value == 0 else 255)
+    alpha = alpha.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+    alpha = alpha.filter(ImageFilter.GaussianBlur(0.8))
+
+    # decontaminate only the partial pixels; a full frame scan is cheap enough
+    # at upload time and saves carrying numpy into the app
+    pixels, cover = rgb.load(), alpha.load()
+    for y in range(h):
+        for x in range(w):
+            a = cover[x, y]
+            if a in (0, 255):
+                continue
+            f = a / 255.0
+            r, g, b = pixels[x, y]
+            pixels[x, y] = (
+                max(0, min(255, round((r - (1 - f) * 255) / f))),
+                max(0, min(255, round((g - (1 - f) * 255) / f))),
+                max(0, min(255, round((b - (1 - f) * 255) / f))),
+            )
+
+    # An enclosed light region - the inside of a bag handle, the gap between
+    # two trouser legs - never connects to the border, so the flood cannot
+    # reach it. Knock those out by building a mask of near-white pixels,
+    # eroding it so only solid blocks survive (a speckled highlight does not),
+    # and clearing alpha under what is left.
+    opaque = [sum(rgb.getpixel((x, y))) / 3
+              for y in range(0, h, max(1, h // 60))
+              for x in range(0, w, max(1, w // 60))
+              if alpha.getpixel((x, y)) > 200]
+    if opaque:
+        opaque.sort()
+        if opaque[len(opaque) // 2] < 205:
+            light = rgb.convert("L").point(lambda v: 255 if v >= 246 else 0)
+            solid = light.filter(ImageFilter.MinFilter(9))
+            alpha = ImageChops.subtract(alpha, ImageChops.multiply(solid, alpha))
+
+    rgb = rgb.filter(ImageFilter.MedianFilter(3))
+    alpha = alpha.point(lambda value: int(max(0, min(255, (value / 255 - 0.20) / 0.80 * 255))))
+    alpha = alpha.filter(ImageFilter.MinFilter(3))
+
+    box = alpha.getbbox()
+    if not box:
+        return None
+    coverage = (box[2] - box[0]) * (box[3] - box[1]) / float(w * h)
+    if coverage < 0.15:
+        return None
+
+    rgb, alpha = rgb.crop(box), alpha.crop(box)
+    cw, ch = rgb.size
+    side = max(cw, ch)
+    margin = int(side * 0.06)
+    canvas = Image.new("RGBA", (side + 2 * margin, side + 2 * margin), (0, 0, 0, 0))
+    canvas.paste(rgb, ((canvas.width - cw) // 2, (canvas.height - ch) // 2), alpha)
+    canvas.thumbnail((900, 900), Image.LANCZOS)
+    return canvas
+
+
 def save_image(upload):
     if upload is None or not upload.filename:
         return None
@@ -219,6 +332,19 @@ def save_image(upload):
             if UPLOAD_ROOT not in target.parents:
                 raise ValueError("Invalid upload path.")
             image.save(target, format=fmt, optimize=True)
+
+            # A white-background photograph is stored as a transparent
+            # cut-out instead, so the garment reads as a sticker. Anything
+            # else keeps its original file, untouched.
+            if _border_is_white(image):
+                cut = cut_out_background(image)
+                if cut is not None:
+                    cut_name = str(uuid4()) + ".webp"
+                    cut_target = (UPLOAD_ROOT / cut_name).resolve()
+                    if UPLOAD_ROOT in cut_target.parents:
+                        cut.save(cut_target, format="WEBP", quality=88, method=6)
+                        target.unlink(missing_ok=True)
+                        return cut_name
             return filename
     except (UnidentifiedImageError, OSError) as error:
         raise ValueError("The selected file is not a valid image.") from error
