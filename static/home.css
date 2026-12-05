@@ -381,3 +381,8 @@
 /* the intro and the first step read as one block: no rule between them */
 .screen.no-rule { border-top: 0; }
 .screen.no-rule + .screen.no-rule { border-top: 0; }
+
+/* a rule separates the numbers from the steps, and the intro sits tight
+   against the first step instead of floating in its own screen */
+.screen.steps-intro { padding-bottom: 4px; }
+.steps-intro h2 { margin-bottom: 0; }
