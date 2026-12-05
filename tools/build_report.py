@@ -433,7 +433,7 @@ def main():
 
     app_shots = [
         ("app_01_landing_signin.png", "Figure 12 — the main form page for a visitor: value proposition and sign-in."),
-        ("app_02_dashboard.png", "Figure 13 — the dashboard: the utilisation scale, today's suggestion, the pieces that have not been worn, and the closet."),
+        ("app_02_dashboard.png", "Figure 13 — the dashboard: utilisation, cost per wear, dormant pieces, and today's suggestion."),
         ("app_03_closet_list.png", "Figure 14 — the continuous form for CLOTHING_ITEM, with search and season, colour and style filters."),
         ("app_04_item_form.png", "Figure 15 — the record form for CLOTHING_ITEM, with image upload and preview."),
         ("app_05_outfit_form.png", "Figure 16 — the outfit builder: the many-to-many link written from one screen."),

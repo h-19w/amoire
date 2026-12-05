@@ -1,6 +1,6 @@
 # Security test results — section 5.7
 
-Executed 2026-12-05 11:56 by `tools/security_tests.py` against the
+Executed 2026-12-05 11:35 by `tools/security_tests.py` against the
 application over its real routes. **15 of 15 passed.**
 
 | # | Test | Expected result | Outcome |
@@ -33,7 +33,7 @@ Details:
 - **8.** Open an inner page without signing in — 302 -> /login?next=/t/clothing_item
 - **9.** State change without a CSRF token — 400
 - **10.** Submit ' OR 1=1 -- in login and search — login 401, search 200
-- **11.** Six wrong passwords in a row — attempts [401, 401, 401, 401, 401, 429], locked_until=2026-12-05 12:11:30
+- **11.** Six wrong passwords in a row — attempts [401, 401, 401, 401, 401, 429], locked_until=2026-12-05 11:50:28
 - **12.** Upload .php renamed .jpg, and a 20 MB image — php.jpg -> 200 (stored=no), 20MB -> 413
 - **13.** Reuse the session cookie after signing out — 302
 - **14.** Open the reports as user A — own present=True, other present=False
