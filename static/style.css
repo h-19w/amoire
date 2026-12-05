@@ -1161,3 +1161,40 @@ body.auth .page { max-width: none; padding: 0; margin: 0; }
 .topbar .btn-sm, .topbar .who { white-space: nowrap; }
 .topbar .gh-btn { padding: 0 12px; }
 .topbar .brand-word { font-size: 15.5px; letter-spacing: .18em; }
+
+/* =====================================================================
+   Glass controls. The bar is frosted, so every button on it - and every
+   button on the public pages - is frosted too, or the bar reads as glass
+   with solid plastic stuck to it.
+   ===================================================================== */
+.btn,
+.ghost,
+.theme-toggle,
+.wx-chip,
+.wx-icon,
+.gh-btn {
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+[data-theme="night"] .btn,
+[data-theme="night"] .ghost,
+[data-theme="night"] .theme-toggle,
+[data-theme="night"] .wx-chip,
+[data-theme="night"] .wx-icon,
+[data-theme="night"] .gh-btn {
+  background: color-mix(in srgb, #ffffff 7%, transparent);
+  border-color: color-mix(in srgb, #ffffff 14%, transparent);
+}
+
+.btn-primary,
+.btn-accent {
+  background: color-mix(in srgb, var(--accent) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, #ffffff);
+  color: var(--on-accent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+.btn-primary:hover,
+.btn-accent:hover { filter: brightness(.97); }
