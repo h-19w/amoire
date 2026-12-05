@@ -264,7 +264,5 @@
 }
 .hero-outfit img {
   display: block; width: auto; height: auto;
-  max-width: 100%; max-height: min(66vh, 600px);
-  border-radius: 20px;
-  mix-blend-mode: multiply;
+  max-width: 100%; max-height: min(68vh, 620px);
 }
