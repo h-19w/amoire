@@ -271,16 +271,38 @@ def _wmo_text(code):
     return text
 
 
-def current_weather():
+# name -> (latitude, longitude). A closed set, so the city can never be used
+# to build an arbitrary request.
+CITIES = {
+    "Beijing":   (39.90, 116.41),
+    "Shanghai":  (31.23, 121.47),
+    "Shenzhen":  (22.54, 114.06),
+    "Chengdu":   (30.57, 104.07),
+    "Hong Kong": (22.32, 114.17),
+    "London":    (51.51, -0.13),
+    "New York":  (40.71, -74.01),
+    "Singapore": (1.35, 103.82),
+}
+DEFAULT_CITY = "Beijing"
+
+
+def requested_city():
+    """The city from the query string, or the default if it is not one of ours."""
+    city = request.args.get("city", DEFAULT_CITY)
+    return city if city in CITIES else DEFAULT_CITY
+
+
+def current_weather(city=DEFAULT_CITY):
     """Live forecast if possible, cached sample otherwise."""
+    lat, lon = CITIES.get(city, CITIES[DEFAULT_CITY])
     try:
         url = ("https://api.open-meteo.com/v1/forecast"
-               "?latitude=39.90&longitude=116.40&current=temperature_2m,weather_code")
+               f"?latitude={lat}&longitude={lon}&current=temperature_2m,weather_code")
         with urllib.request.urlopen(url, timeout=2.5) as response:
             payload = json.loads(response.read().decode("utf-8"))
         now = payload["current"]
         return {
-            "city": "Beijing",
+            "city": city,
             "temp_c": round(float(now["temperature_2m"])),
             "condition": _wmo_text(now.get("weather_code")),
             "source": "live",
@@ -289,13 +311,14 @@ def current_weather():
         try:
             with open(WEATHER_FALLBACK, encoding="utf-8") as fh:
                 cached = json.load(fh)
+            cached["city"] = city
             cached["source"] = "cached"
             return cached
         except Exception:
             return None
 
 
-def suggest_outfit(uid, weather):
+def suggest_outfit(uid, weather, offset=0):
     """Least-worn piece in each slot that suits today's weather."""
     if not weather:
         return [], ""
@@ -319,14 +342,18 @@ def suggest_outfit(uid, weather):
         if slot == "shoes" and (wet or temp < 10):
             names = [n for n in names if n != "Casual Shoes"]
         placeholders = ",".join(["%s"] * len(names))
-        row = one(
+        query = (
             "SELECT ci.public_id, ci.name, ci.wear_count, ci.image_path "
             "FROM clothing_item ci JOIN category c ON c.category_id = ci.category_id "
             "WHERE ci.user_id = %s AND c.name IN (" + placeholders + ") "
             "AND ci.season IN (" + ",".join(["%s"] * len(seasons)) + ") "
-            "ORDER BY ci.wear_count ASC, ci.price ASC LIMIT 1",
-            (uid, *names, *seasons),
+            "ORDER BY ci.wear_count ASC, ci.price ASC LIMIT 1 OFFSET %s"
         )
+        # "show another" walks down each slot; when a slot runs out it falls
+        # back to its first choice rather than dropping the piece entirely
+        row = one(query, (uid, *names, *seasons, offset))
+        if row is None and offset:
+            row = one(query, (uid, *names, *seasons, 0))
         if row:
             chosen.append(row)
 
@@ -383,10 +410,20 @@ def dashboard():
                        "FROM outfit o LEFT JOIN outfit_item oi ON oi.outfit_id = o.outfit_id WHERE o.user_id = %s "
                        "GROUP BY o.outfit_id, o.public_id, o.name, o.occasion ORDER BY times_worn DESC, o.name LIMIT 1",
                        (uid, uid))
-    weather = current_weather()
-    suggested, suggest_note = suggest_outfit(uid, weather)
+    city = requested_city()
+    weather = current_weather(city)
+    try:
+        again = max(0, min(int(request.args.get("again", 0)), 6))
+    except (TypeError, ValueError):
+        again = 0
+    suggested, suggest_note = suggest_outfit(uid, weather, offset=again)
+
+    def subject(row):
+        # a bare public_id is enough for /media; the thumbnail only needs that
+        return row
     return render_template("dashboard.html", kpi=kpi, util=util, dormant=dormant, recent=recent,
                            weather=weather, suggested=suggested, suggest_note=suggest_note,
+                           city=city, cities=CITIES, again=again,
                            most_worn=most_worn, closet=closet, outfit_today=outfit_today)
 
 

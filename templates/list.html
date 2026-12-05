@@ -65,7 +65,7 @@
       {% for r in rows %}
         <tr>
           {% for key, label in meta.columns %}
-            <td>{{ r[key] if r[key] is not none else '—' }}</td>
+            <td data-label="{{ label }}">{{ r[key] if r[key] is not none else '—' }}</td>
           {% endfor %}
           <td class="actions">
             {% if meta.edit_route %}

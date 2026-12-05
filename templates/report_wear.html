@@ -42,16 +42,16 @@
   {% set top = rows[0].wear_count if rows and rows[0].wear_count else 1 %}
   {% for r in rows %}
     <tr>
-      <td class="num muted">{{ loop.index }}</td>
-      <td><strong>{{ r.name }}</strong><br><span class="muted">{{ r.colour }}</span></td>
-      <td>{{ r.category_name }}</td>
-      <td>{{ r.season }}</td>
-      <td class="num">{{ r.wear_count }}</td>
-      <td class="bar-cell">
+      <td class="num muted" data-label="#">#{{ loop.index }}</td>
+      <td data-label="Item"><strong>{{ r.name }}</strong><span class="muted"> · {{ r.colour }}</span></td>
+      <td data-label="Category">{{ r.category_name }}</td>
+      <td data-label="Season">{{ r.season }}</td>
+      <td class="num" data-label="Wears">{{ r.wear_count }}</td>
+      <td class="bar-cell" data-label="Relative">
         {% set pct = (((r.wear_count / top) * 20)|round(0, 'floor')|int) * 5 %}<span class="bar"><span class="w-{{ pct }}"></span></span>
       </td>
-      <td>{{ r.last_worn or 'never' }}</td>
-      <td class="num">{{ '$%.2f'|format(r.cost_per_wear) if r.cost_per_wear is not none else '—' }}</td>
+      <td data-label="Last worn">{{ r.last_worn or 'never' }}</td>
+      <td class="num" data-label="Cost / wear">{{ '$%.2f'|format(r.cost_per_wear) if r.cost_per_wear is not none else '—' }}</td>
     </tr>
   {% endfor %}
   </tbody>

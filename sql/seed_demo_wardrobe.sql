@@ -59,18 +59,18 @@ VALUES (4, UUID(), 'demo_user_4', 'demo4@example.com',
 INSERT INTO clothing_item
   (item_id, public_id, user_id, category_id, name, colour, season, style, tags, image_path, price)
 VALUES
-(101, UUID(), 4, @cat_coats,  'Charcoal Wool Coat',       'Charcoal', 'Winter', 'Formal',      'wool, coat, winter',   'demo_images/item_01.jpg', 189.00),
-(102, UUID(), 4, @cat_shirts, 'White Boat-neck Top',      'White',    'All',    'Casual',      'top, cotton, basic',   'demo_images/item_02.jpg',  45.00),
-(103, UUID(), 4, @cat_trous,  'Navy Wide-leg Trousers',   'Navy',     'All',    'Smart casual','trousers, wide leg',   'demo_images/item_03.jpg',  59.00),
-(104, UUID(), 4, @cat_casual, 'Black Leather Sneakers',   'Black',    'All',    'Casual',      'shoes, leather',       'demo_images/item_04.jpg', 110.00),
-(105, UUID(), 4, @cat_sweat,  'Olive Knit Sweater',       'Olive',    'Autumn', 'Casual',      'knit, sweater',        'demo_images/item_05.jpg',  78.00),
-(106, UUID(), 4, @cat_shirts, 'Beige Linen Shirt',        'Beige',    'Summer', 'Casual',      'linen, shirt, summer', 'demo_images/item_06.jpg',  52.00),
-(107, UUID(), 4, @cat_coats,  'Blue Denim Jacket',        'Blue',     'Spring', 'Casual',      'denim, jacket',        'demo_images/item_07.jpg',  95.00),
-(108, UUID(), 4, @cat_acc,    'Grey Wool Scarf',          'Grey',     'Winter', 'Smart casual','scarf, wool, winter',  'demo_images/item_08.jpg',  32.00),
-(109, UUID(), 4, @cat_acc,    'Cream Canvas Tote',        'Cream',    'All',    'Casual',      'bag, tote, everyday',  'demo_images/item_09.jpg',  64.00),
-(110, UUID(), 4, @cat_formal, 'Brown Chelsea Boots',      'Brown',    'Autumn', 'Formal',      'boots, leather',       'demo_images/item_10.jpg', 145.00),
-(111, UUID(), 4, @cat_acc,    'Black Silk Scarf',         'Black',    'All',    'Formal',      'scarf, silk',          'demo_images/item_11.jpg',  38.00),
-(112, UUID(), 4, @cat_trous,  'Cream Wide-leg Trousers',  'Cream',    'Summer', 'Formal',      'trousers, tailored',   'demo_images/item_12.jpg',  88.00);
+(101, UUID(), 4, @cat_coats,  'Charcoal Wool Coat',       'Charcoal', 'Winter', 'Formal',      'wool, coat, winter',   'demo_images/cut/item_01.webp', 189.00),
+(102, UUID(), 4, @cat_shirts, 'White Boat-neck Top',      'White',    'All',    'Casual',      'top, cotton, basic',   'demo_images/cut/item_02.webp',  45.00),
+(103, UUID(), 4, @cat_trous,  'Navy Wide-leg Trousers',   'Navy',     'All',    'Smart casual','trousers, wide leg',   'demo_images/cut/item_03.webp',  59.00),
+(104, UUID(), 4, @cat_casual, 'Black Leather Sneakers',   'Black',    'All',    'Casual',      'shoes, leather',       'demo_images/cut/item_04.webp', 110.00),
+(105, UUID(), 4, @cat_sweat,  'Olive Knit Sweater',       'Olive',    'Autumn', 'Casual',      'knit, sweater',        'demo_images/cut/item_05.webp',  78.00),
+(106, UUID(), 4, @cat_shirts, 'Beige Linen Shirt',        'Beige',    'Summer', 'Casual',      'linen, shirt, summer', 'demo_images/cut/item_06.webp',  52.00),
+(107, UUID(), 4, @cat_coats,  'Blue Denim Jacket',        'Blue',     'Spring', 'Casual',      'denim, jacket',        'demo_images/cut/item_07.webp',  95.00),
+(108, UUID(), 4, @cat_acc,    'Grey Wool Scarf',          'Grey',     'Winter', 'Smart casual','scarf, wool, winter',  'demo_images/cut/item_08.webp',  32.00),
+(109, UUID(), 4, @cat_acc,    'Cream Canvas Tote',        'Cream',    'All',    'Casual',      'bag, tote, everyday',  'demo_images/cut/item_09.webp',  64.00),
+(110, UUID(), 4, @cat_formal, 'Brown Chelsea Boots',      'Brown',    'Autumn', 'Formal',      'boots, leather',       'demo_images/cut/item_10.webp', 145.00),
+(111, UUID(), 4, @cat_acc,    'Black Silk Scarf',         'Black',    'All',    'Formal',      'scarf, silk',          'demo_images/cut/item_11.webp',  38.00),
+(112, UUID(), 4, @cat_trous,  'Cream Wide-leg Trousers',  'Cream',    'Summer', 'Formal',      'trousers, tailored',   'demo_images/cut/item_12.webp',  88.00);
 
 -- ---------------------------------------------------------------------
 -- Five outfits
