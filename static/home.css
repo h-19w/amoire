@@ -338,3 +338,33 @@
 }
 .cta-screen .deck { max-width: 54ch; margin: 0 auto clamp(28px, 4vh, 44px); }
 .cta-screen .hero-actions { justify-content: center; }
+
+/* the closing ask needs no screen of its own; just its own space */
+.cta-screen {
+  min-height: auto;
+  padding-top: clamp(56px, 9vh, 104px);
+  padding-bottom: clamp(56px, 9vh, 104px);
+}
+
+/* footer as a dark band that runs to the edges */
+.foot-screen {
+  min-height: auto;
+  background: var(--ink);
+  color: var(--paper);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(44px, 7vh, 72px) 0;
+  border-top: 0;
+}
+.foot-screen .inner { max-width: var(--shell, 1180px); margin: 0 auto; padding: 0 var(--gutter); }
+.foot-screen .foot-brand .logo { color: var(--accent); }
+.foot-screen .foot-brand .brand-word { color: var(--paper); }
+.foot-screen .foot-brand p { color: rgba(255,255,255,.62); }
+.foot-screen .foot-cols h4 { color: rgba(255,255,255,.5); }
+.foot-screen .foot-cols a { color: var(--paper); }
+.foot-screen .foot-cols a:hover { color: var(--accent); }
+.foot-screen .foot-legal {
+  border-top: 1px solid rgba(255,255,255,.16);
+  color: rgba(255,255,255,.55);
+}
