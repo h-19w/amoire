@@ -256,3 +256,15 @@
   .gh-btn .gh-label { display: none; }
   .gh-btn { width: 40px; padding: 0; justify-content: center; }
 }
+
+/* one composed outfit instead of four floating pieces */
+.hero-outfit {
+  margin: 0; display: grid; place-items: center;
+  max-width: 560px; justify-self: center;
+}
+.hero-outfit img {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: min(66vh, 600px);
+  border-radius: 20px;
+  mix-blend-mode: multiply;
+}
