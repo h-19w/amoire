@@ -198,6 +198,67 @@ def owned_item_ids(public_ids):
     return result
 
 
+def _border_is_white(image, minimum=232, spread_limit=40):
+    """True when the frame edge is nearly uniform and light.
+
+    Only a white-background photograph can be cut by flood fill; a picture of
+    a garment on a chair or held up against a room must be stored as it is.
+    """
+    rgb = image.convert("RGB")
+    w, h = rgb.size
+    step = max(1, min(w, h) // 64)
+    samples = []
+    for x in range(0, w, step):
+        samples.append(rgb.getpixel((x, 0)))
+        samples.append(rgb.getpixel((x, h - 1)))
+    for y in range(0, h, step):
+        samples.append(rgb.getpixel((0, y)))
+        samples.append(rgb.getpixel((w - 1, y)))
+    brightness = [(r + g + b) / 3 for r, g, b in samples]
+    average = sum(brightness) / len(brightness)
+    return average >= minimum and (max(brightness) - min(brightness)) <= spread_limit
+
+
+def cut_out_background(image):
+    """Remove the white connected to the frame edge, return RGBA or None.
+
+    Not AI segmentation: the background is found by flooding inward from the
+    border, so white inside the garment survives and the soft edge survives
+    because the mask is blurred by a fraction of a pixel.
+    """
+    from PIL import ImageChops, ImageDraw, ImageFilter
+
+    rgb = image.convert("RGB")
+    w, h = rgb.size
+    sentinel = (255, 0, 255)
+    work = rgb.copy()
+    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1),
+               (w // 2, 0), (w // 2, h - 1), (0, h // 2), (w - 1, h // 2)):
+        if work.getpixel(xy) != sentinel:
+            ImageDraw.floodfill(work, xy, sentinel, thresh=32)
+
+    difference = ImageChops.difference(work, Image.new("RGB", (w, h), sentinel)).convert("L")
+    alpha = difference.point(lambda value: 0 if value == 0 else 255)
+    alpha = alpha.filter(ImageFilter.GaussianBlur(0.7))
+    alpha = alpha.point(lambda value: 0 if value < 24 else (255 if value > 232 else value))
+
+    box = alpha.getbbox()
+    if not box:
+        return None
+    coverage = (box[2] - box[0]) * (box[3] - box[1]) / float(w * h)
+    if coverage < 0.15:
+        return None
+
+    rgb, alpha = rgb.crop(box), alpha.crop(box)
+    cw, ch = rgb.size
+    side = max(cw, ch)
+    margin = int(side * 0.06)
+    canvas = Image.new("RGBA", (side + 2 * margin, side + 2 * margin), (0, 0, 0, 0))
+    canvas.paste(rgb, ((canvas.width - cw) // 2, (canvas.height - ch) // 2), alpha)
+    canvas.thumbnail((900, 900), Image.LANCZOS)
+    return canvas
+
+
 def save_image(upload):
     if upload is None or not upload.filename:
         return None
@@ -219,6 +280,19 @@ def save_image(upload):
             if UPLOAD_ROOT not in target.parents:
                 raise ValueError("Invalid upload path.")
             image.save(target, format=fmt, optimize=True)
+
+            # A white-background photograph is stored as a transparent
+            # cut-out instead, so the garment reads as a sticker. Anything
+            # else keeps its original file, untouched.
+            if _border_is_white(image):
+                cut = cut_out_background(image)
+                if cut is not None:
+                    cut_name = str(uuid4()) + ".webp"
+                    cut_target = (UPLOAD_ROOT / cut_name).resolve()
+                    if UPLOAD_ROOT in cut_target.parents:
+                        cut.save(cut_target, format="WEBP", quality=85, method=6)
+                        target.unlink(missing_ok=True)
+                        return cut_name
             return filename
     except (UnidentifiedImageError, OSError) as error:
         raise ValueError("The selected file is not a valid image.") from error
@@ -295,25 +369,66 @@ def current_weather():
             return None
 
 
-def suggest_outfit(uid, weather):
-    """Least-worn piece in each slot that suits today's weather."""
-    if not weather:
-        return [], ""
+def _weather_frame(weather):
+    """Shared weather reading: the season window, whether it is wet, and a phrase."""
     temp = weather.get("temp_c") or 18
-    wet = (weather.get("condition") or "").lower() in ("rain", "showers", "drizzle", "thunder")
-
+    condition = (weather.get("condition") or "").lower()
+    wet = condition in ("rain", "showers", "drizzle", "thunder")
     if temp >= 22:
         seasons = ("Summer", "All")
+        phrase = "It is mild"
     elif temp >= 12:
         seasons = ("Spring", "Autumn", "All")
+        phrase = "It is cool"
     else:
         seasons = ("Winter", "Autumn", "All")
+        phrase = "It is cold"
+    return temp, wet, seasons, phrase
 
-    chosen, reasons = [], []
+
+def _outfits_for_weather(uid, seasons):
+    """Every saved outfit, how much of it suits today, and what is in it."""
+    rows = all_rows(
+        "SELECT o.public_id AS outfit_id, o.name AS outfit_name, o.occasion, "
+        "       ci.public_id AS item_public_id, ci.name AS item_name, ci.season, "
+        "       ci.wear_count, ci.image_path "
+        "FROM outfit o "
+        "JOIN outfit_item oi ON oi.outfit_id = o.outfit_id "
+        "JOIN clothing_item ci ON ci.item_id = oi.item_id "
+        "WHERE o.user_id = %s ORDER BY o.outfit_id, ci.name",
+        (uid,),
+    )
+    outfits = {}
+    for row in rows:
+        entry = outfits.setdefault(row["outfit_id"], {
+            "name": row["outfit_name"], "occasion": row["occasion"], "items": [],
+        })
+        entry["items"].append({
+            "public_id": row["item_public_id"], "name": row["item_name"],
+            "season": row["season"], "wear_count": row["wear_count"],
+            "image_path": row["image_path"],
+        })
+    scored = []
+    for entry in outfits.values():
+        fit = sum(1 for item in entry["items"] if item["season"] in seasons)
+        scored.append({
+            "name": entry["name"],
+            "items": entry["items"],
+            "fit": fit,
+            "of": len(entry["items"]),
+            "wears": sum(item["wear_count"] for item in entry["items"]),
+        })
+    # best weather fit first, then the outfit that has been worn least
+    scored.sort(key=lambda e: (-e["fit"] / max(e["of"], 1), e["wears"]))
+    return scored
+
+
+def _assemble_for_weather(uid, temp, wet, seasons):
+    """Fallback when no saved outfit fits: one least-worn piece per slot."""
+    chosen = []
     slots = ["top", "bottom", "shoes"]
     if temp < 20:
         slots.insert(0, "outer")
-
     for slot in slots:
         names = SLOTS[slot]
         if slot == "shoes" and (wet or temp < 10):
@@ -329,25 +444,38 @@ def suggest_outfit(uid, weather):
         )
         if row:
             chosen.append(row)
+    return chosen
 
-    if not chosen:
-        return [], ""
 
-    if temp < 12:
-        sentence = "It is cold today"
-    elif temp < 20:
-        sentence = "It is cool today"
+def suggest_outfit(uid, weather, offset=0):
+    """Prefer an outfit the user already built, and say why in two parts."""
+    if not weather:
+        return None
+    temp, wet, seasons, phrase = _weather_frame(weather)
+
+    usable = [e for e in _outfits_for_weather(uid, seasons) if e["fit"] >= max(1, e["of"] // 2)]
+    if usable:
+        pick = usable[offset % len(usable)]
+        items = pick["items"]
+        reason = phrase
+        if wet:
+            reason += " and wet"
+        reason += ", and " + str(pick["fit"]) + " of the " + str(pick["of"]) + \
+                  " pieces in \u201c" + pick["name"] + "\u201d suit it"
+        kind, title = "outfit", pick["name"]
     else:
-        sentence = "It is mild today"
-    if wet:
-        sentence += ", and wet, so the sneakers stay at home"
-    least = min(chosen, key=lambda r: r["wear_count"])
-    sentence += ". Least-worn pick: " + least["name"] + " ("
-    sentence += str(least["wear_count"]) + " wear"
-    sentence += "" if least["wear_count"] == 1 else "s"
-    sentence += ")."
-    reasons = [sentence]
-    return chosen, " ".join(reasons)
+        items = _assemble_for_weather(uid, temp, wet, seasons)
+        if not items:
+            return None
+        reason = phrase + " today"
+        kind, title = "pieces", None
+
+    least = min(items, key=lambda item: item["wear_count"])
+    reason += ". Least worn: " + least["name"] + " (" + str(least["wear_count"]) + " wear"
+    reason += "" if least["wear_count"] == 1 else "s"
+    reason += ")."
+
+    return {"kind": kind, "title": title, "pieces": items, "note": reason}
 
 
 @app.get("/")
@@ -385,9 +513,13 @@ def dashboard():
                        "GROUP BY o.outfit_id, o.public_id, o.name, o.occasion ORDER BY times_worn DESC, o.name LIMIT 1",
                        (uid, uid))
     weather = current_weather()
-    suggested, suggest_note = suggest_outfit(uid, weather)
+    try:
+        suggest_index = max(0, int(request.args.get("suggest", 0)))
+    except (TypeError, ValueError):
+        suggest_index = 0
+    suggestion = suggest_outfit(uid, weather, suggest_index)
     return render_template("dashboard.html", kpi=kpi, util=util, dormant=dormant, recent=recent,
-                           weather=weather, suggested=suggested, suggest_note=suggest_note,
+                           weather=weather, suggestion=suggestion, suggest_index=suggest_index,
                            most_worn=most_worn, closet=closet, outfit_today=outfit_today)
 
 
