@@ -6,10 +6,7 @@
    reflows instead of pushing a block onto a second screen.
    ===================================================================== */
 
-.home {
-  --gutter: clamp(18px, 5vw, 64px);
-  --stack: clamp(20px, 3.4vh, 44px);
-}
+.home { --stack: clamp(20px, 3.4vh, 44px); }
 
 /* ---------- the frame every screen shares ---------- */
 .screen {
@@ -20,8 +17,8 @@
   scroll-margin-top: 64px;
 }
 .screen.hero {
-  min-height: calc(100vh - 64px);
-  padding-top: clamp(24px, 4vh, 48px);
+  min-height: calc(100vh - 170px);
+  padding-top: clamp(16px, 2.5vh, 32px);
   padding-bottom: clamp(24px, 4vh, 48px);
 }
 .screen > .inner { width: 100%; max-width: 1180px; margin: 0 auto; }
