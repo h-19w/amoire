@@ -32,10 +32,10 @@
 [data-theme="night"] {
   --paper:      #131315;
   --surface:    #1A1A1D;
-  --panel:      #1E1E22;
+  --panel:      #26262C;
   --ink:        #F1F1EC;
   --ink-2:      #9A9AA0;
-  --line:       #2B2B2F;
+  --line:       #3A3A42;
   --accent:     #C8FF00;
   --on-accent:  #0B0D10;
   --accent-ink: #C8FF00;
@@ -1297,7 +1297,7 @@ table.data tbody tr:first-child td { padding-top: 16px; }
 [data-theme="night"] .month-nav .btn {
   background: rgba(255, 255, 255, .10) !important;
   border-color: rgba(255, 255, 255, .22) !important;
-  color: var(--paper) !important;
+  color: var(--ink) !important;
 }
 [data-theme="night"] .btn:hover { background: rgba(255, 255, 255, .16) !important; }
 [data-theme="night"] .btn-primary,
@@ -1309,3 +1309,19 @@ table.data tbody tr:first-child td { padding-top: 16px; }
 [data-theme="night"] .bar-track rect:first-child { fill: rgba(255, 255, 255, .14); }
 [data-theme="night"] .bar-track rect:last-child { fill: var(--accent); }
 [data-theme="night"] .fine, [data-theme="night"] .muted { color: rgba(255, 255, 255, .55); }
+
+/* chips, pills and rows that sit on the panel colour read as controls now */
+[data-theme="night"] .chip,
+[data-theme="night"] .pill,
+[data-theme="night"] .demo-hint,
+[data-theme="night"] .weather-pill,
+[data-theme="night"] select,
+[data-theme="night"] input,
+[data-theme="night"] textarea,
+[data-theme="night"] .dropzone,
+[data-theme="night"] .cal-day {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+[data-theme="night"] .chip:has(input:checked) { background: var(--accent) !important; color: var(--on-accent) !important; }
