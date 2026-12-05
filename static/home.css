@@ -368,3 +368,16 @@
   border-top: 1px solid rgba(255,255,255,.16);
   color: rgba(255,255,255,.55);
 }
+
+/* the step chip that carries the sequence through the rows */
+.step-chip {
+  display: inline-grid; place-items: center;
+  width: 22px; height: 22px; margin-right: 8px;
+  border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 11.5px; font-weight: 800; vertical-align: -4px;
+}
+
+/* the intro and the first step read as one block: no rule between them */
+.screen.no-rule { border-top: 0; }
+.screen.no-rule + .screen.no-rule { border-top: 0; }

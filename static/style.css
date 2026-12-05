@@ -1198,3 +1198,5 @@ body.auth .page { max-width: none; padding: 0; margin: 0; }
 }
 .btn-primary:hover,
 .btn-accent:hover { filter: brightness(.97); }
+.gh-btn { white-space: nowrap; padding: 0 13px; }
+.gh-btn .gh-label { white-space: nowrap; }
