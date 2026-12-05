@@ -386,3 +386,6 @@
    against the first step instead of floating in its own screen */
 .screen.steps-intro { padding-bottom: 4px; }
 .steps-intro h2 { margin-bottom: 0; }
+
+/* the four steps read as one run: no rules between them */
+.screen.step-row { border-top: 0; }
