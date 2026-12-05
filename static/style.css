@@ -391,6 +391,7 @@ input.is-invalid, select.is-invalid {
 
 
 /* ---------- daily suggestion ---------- */
+.suggest-tools { display: flex; align-items: center; gap: 10px; }
 .weather-pill {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 5px 14px; border-radius: 999px;

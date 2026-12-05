@@ -41,24 +41,25 @@
   </div>
 </div>
 
-{% if suggested %}
+{% if suggestion %}
 <section class="card suggest">
   <div class="card-head">
-    <h2>Suggested for today</h2>
-    <span class="weather-pill">
-      {{ weather.city }} · {{ weather.temp_c }}°C · {{ weather.condition }}
-    </span>
+    <h2>Suggested for today{% if suggestion.title %}: {{ suggestion.title }}{% endif %}</h2>
+    <div class="suggest-tools">
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('dashboard', suggest=suggest_index + 1) }}">Show another</a>
+      <span class="weather-pill">{{ weather.city }} · {{ weather.temp_c }}°C · {{ weather.condition }}</span>
+    </div>
   </div>
   <div class="suggest-body">
     <div class="thumb-row suggest-thumbs">
-      {% for s in suggested %}
+      {% for s in suggestion.pieces %}
         <figure class="thumb">
           <img src="{{ url_for('media', public_id=s.public_id) }}" alt="{{ s.name }}">
           <figcaption>{{ s.name }}<br><span class="muted">{{ s.wear_count }} wear{{ '' if s.wear_count == 1 else 's' }}</span></figcaption>
         </figure>
       {% endfor %}
     </div>
-    <p class="suggest-note muted">{{ suggest_note }}</p>
+    <p class="suggest-note muted">{{ suggestion.note }}</p>
   </div>
 </section>
 {% endif %}
