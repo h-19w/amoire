@@ -297,7 +297,7 @@
    reference does with its summary paragraph */
 .numbers-close {
   margin: clamp(44px, 7vh, 80px) auto 0;
-  max-width: 46ch;
+  max-width: 54ch;
   font-size: clamp(18px, 1.9vw, 26px);
   line-height: 1.5;
   font-weight: 600;
