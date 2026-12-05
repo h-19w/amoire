@@ -1200,3 +1200,10 @@ body.auth .page { max-width: none; padding: 0; margin: 0; }
 .btn-accent:hover { filter: brightness(.97); }
 .gh-btn { white-space: nowrap; padding: 0 13px; }
 .gh-btn .gh-label { white-space: nowrap; }
+
+/* on the sign-in page the GitHub link is an icon button, like the theme one */
+body.auth .gh-btn {
+  width: 40px; height: 40px; padding: 0; gap: 0;
+  border-radius: 50%; justify-content: center;
+}
+body.auth .gh-btn .gh-label { display: none; }
