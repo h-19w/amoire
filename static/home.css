@@ -292,3 +292,17 @@
 }
 .numbers-screen .number span { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.5; }
 .numbers-screen .number small { font-size: clamp(11.5px, .95vw, 13px); margin-top: 12px; }
+
+/* the closing line under the figures, filling the screen the way the
+   reference does with its summary paragraph */
+.numbers-close {
+  margin: clamp(44px, 7vh, 80px) auto 0;
+  max-width: 46ch;
+  font-size: clamp(18px, 1.9vw, 26px);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.numbers-screen .number b { font-size: clamp(40px, 5vw, 72px); }
