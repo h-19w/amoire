@@ -35,7 +35,7 @@
   margin: 0 0 clamp(8px, 1.4vh, 14px);
 }
 .screen h2 {
-  font-size: clamp(26px, 3.3vw, 40px);
+  font-size: clamp(28px, 3.9vw, 48px);
   line-height: 1.1;
   letter-spacing: -.035em;
   font-weight: 800;
@@ -43,7 +43,7 @@
   max-width: 24ch;
 }
 .deck {
-  font-size: clamp(13.5px, 1.05vw, 15px);
+  font-size: clamp(14.5px, 1.2vw, 17px);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 54ch;
@@ -58,14 +58,14 @@
   align-items: center;
 }
 .hero h1 {
-  font-size: clamp(32px, 5.2vw, 64px);
+  font-size: clamp(40px, 6.6vw, 86px);
   line-height: 1.02;
   letter-spacing: -.045em;
   font-weight: 800;
   margin: 0 0 clamp(12px, 2vh, 20px);
 }
 .hero .lead {
-  font-size: clamp(13.5px, 1.15vw, 16.5px);
+  font-size: clamp(15px, 1.35vw, 19px);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 36ch;
@@ -78,7 +78,7 @@
 .collage {
   position: relative;
   aspect-ratio: 1 / .92;
-  max-height: min(62vh, 520px);
+  max-height: min(68vh, 620px);
   margin: 0 auto;
   width: 100%;
   max-width: 520px;
@@ -86,19 +86,17 @@
 .collage figure {
   position: absolute;
   margin: 0;
-  border-radius: 18px;
   display: grid;
   place-items: center;
-  padding: 10px;
-  box-shadow: 0 18px 44px rgba(11, 13, 16, .10);
-  overflow: hidden;
+  background: transparent !important;
+  filter: drop-shadow(0 26px 38px rgba(11, 13, 16, .16));
 }
 .collage img { width: 100%; height: 100%; min-width: 0; min-height: 0;
                object-fit: contain; display: block; }
-.collage .c1 { width: 40%; height: 46%; left: 4%;  top: 8%;  z-index: 2; transform: rotate(-3deg); }
-.collage .c2 { width: 38%; height: 44%; right: 2%; top: 2%;  z-index: 1; transform: rotate(2.5deg); }
-.collage .c3 { width: 38%; height: 44%; left: 14%; bottom: 2%; z-index: 3; transform: rotate(1.5deg); }
-.collage .c4 { width: 36%; height: 42%; right: 6%; bottom: 8%; z-index: 4; transform: rotate(-2deg); }
+.collage .c1 { width: 52%; height: 58%; left: 0;   top: 4%;  z-index: 2; transform: rotate(-4deg); }
+.collage .c2 { width: 44%; height: 54%; right: 0;  top: 0;   z-index: 1; transform: rotate(3deg); }
+.collage .c3 { width: 50%; height: 52%; left: 8%;  bottom: 0; z-index: 3; transform: rotate(2deg); }
+.collage .c4 { width: 42%; height: 48%; right: 4%; bottom: 4%; z-index: 4; transform: rotate(-3deg); }
 
 /* ---------- 2 · numbers ---------- */
 .numbers {

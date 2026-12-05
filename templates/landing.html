@@ -33,7 +33,7 @@
         <h1>Stop buying<br>what you<br>already own.</h1>
         <p class="lead">
           Photograph the pieces you have, build outfits from them, and log what you
-          actually wore. Amoire keeps the count, so the answer to “what do I wear”
+          actually wore. Armoire keeps the count, so the answer to “what do I wear”
           stops being a guess.
         </p>
         <div class="hero-actions">
@@ -261,35 +261,20 @@
     </div>
   </section>
 
-  {# 9 · sign in ---------------------------------------------------------- #}
+  {# 9 · the ask ---------------------------------------------------------- #}
   <section class="screen" id="signin">
-    <div class="inner hero-grid">
-      <div>
-        <p class="eyebrow">Twelve photographs is enough to start.</p>
-        <h2 style="max-width: 18ch">Sign in, or make a wardrobe of your own.</h2>
-        <p class="deck" style="margin-bottom: 0">
-          The demo account already holds twelve pieces, five outfits and thirteen
-          wear records, so every screen has something in it.
-        </p>
+    <div class="inner" style="text-align:center">
+      <p class="eyebrow">Twelve photographs is enough to start.</p>
+      <h2 style="max-width: 20ch; margin: 0 auto 18px">Sign in, or make a wardrobe of your own.</h2>
+      <p class="deck" style="margin: 0 auto 30px">
+        The demo account already holds twelve pieces, five outfits and thirteen
+        wear records, so every screen has something in it.
+      </p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Sign in</a>
+        <a class="btn btn-ghost" href="{{ url_for('register') }}">Create an account</a>
       </div>
-      <div class="signin-card">
-        <h2>Sign in</h2>
-        <p class="hint">Your wardrobe is private to your account.</p>
-        <form method="post" action="{{ url_for('login') }}">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <div class="field">
-            <label for="username">Username</label>
-            <input id="username" name="username" autocomplete="username" required>
-          </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
-          </div>
-          <button class="submit" type="submit">Sign in</button>
-        </form>
-        <p class="alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
-        <div class="demo-box"><b>Demo account</b><br>demo_user_4 / DemoPass!2026</div>
-      </div>
+      <p class="fine" style="margin-top:18px">Demo account: demo_user_4 / DemoPass!2026</p>
     </div>
   </section>
 
