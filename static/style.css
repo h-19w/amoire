@@ -221,7 +221,7 @@ label > small { display: block; margin-top: 5px; font-weight: 400; color: var(--
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 fieldset { border: 0; padding: 0; margin: 0 0 24px; }
 legend {
-  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  font-size: 12px; font-weight: 600; letter-spacing: 0;
   color: var(--ink-2); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
 }
 
@@ -282,18 +282,18 @@ legend {
 /* ---------- images / grid ---------- */
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .tile {
-  display: block; background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); overflow: hidden; position: relative;
-  transition: transform .16s ease, box-shadow .16s ease;
+  display: block; background: transparent; border: 0;
+  border-radius: 16px; overflow: hidden; position: relative;
+  transition: transform .16s ease;
 }
-.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
+.tile:hover { transform: translateY(-3px); text-decoration: none; }
 .tile img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: contain; padding: 10px;
             background: var(--panel); border-radius: 16px; }
-.tile-name { display: block; padding: 10px 12px 2px; font-size: 14px; font-weight: 500; color: var(--ink); }
-.tile-meta { display: block; padding: 0 12px 12px; font-size: 12px; color: var(--ink-2); }
+.tile-name { display: block; padding: 10px 2px 2px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.tile-meta { display: block; padding: 0 2px 12px; font-size: 12px; color: var(--ink-2); }
 .tile-badge {
   position: absolute; top: 10px; right: 10px;
-  background: rgba(31,27,22,.82); color: #fff;
+  background: var(--ink); color: var(--paper);
   font-size: 11px; padding: 3px 9px; border-radius: 999px;
 }
 
@@ -372,18 +372,18 @@ table.mini tr:last-child td { border-bottom: 0; }
 
 /* ---------- record form ---------- */
 .record-form {
-  display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px;
+  display: grid; grid-template-columns: 1.45fr 1fr; gap: 44px;
   align-items: start;
 }
 .record-form.narrow { grid-template-columns: 1fr; max-width: 560px; }
 .record-main, .record-side {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
+  background: transparent; border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; padding: 20px 0 0; box-shadow: none;
 }
 .record-main fieldset:last-child, .record-side fieldset:last-child { margin-bottom: 0; }
 .record-actions {
-  grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px;
-  padding: 6px 0 0; margin-top: -6px;
+  grid-column: 1 / -1; display: flex; justify-content: flex-start; gap: 10px;
+  border-top: 1px solid var(--line); padding: 18px 0 0; margin-top: 4px;
 }
 .preview { width: 100%; border-radius: var(--radius); margin-bottom: 12px; display: block; }
 .dropzone {
