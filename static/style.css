@@ -1230,3 +1230,12 @@ body.auth .foot {
   max-width: none; width: 100%; padding-left: var(--gutter); padding-right: var(--gutter);
   font-size: 11.5px;
 }
+
+/* inside the app the GitHub link is the same round icon as on the sign-in
+   page; the public page keeps the labelled pill */
+body:not(.landing) .gh-btn {
+  width: 40px; height: 40px; padding: 0 !important; gap: 0;
+  border-radius: 50%; display: grid; place-items: center; line-height: 0;
+}
+body:not(.landing) .gh-btn .gh-label { display: none; }
+body:not(.landing) .gh-btn svg { display: block; margin: 0; }
