@@ -1,7 +1,10 @@
 """Flask application for Amoire; route and template names follow docs/templates-contract.md."""
+import json
 import os
 import re
 import time
+import urllib.error
+import urllib.request
 from datetime import date, datetime, timedelta
 from functools import wraps
 from pathlib import Path
@@ -236,6 +239,117 @@ def is_admin():
     return bool(current_user() and current_user()["role"] == "admin")
 
 
+# ---------------------------------------------------------------------------
+# Weather and the daily suggestion
+#
+# Real forecast from Open-Meteo (no API key), with a cached sample in
+# static/weather_fallback.json so a demo never depends on the network.
+# The suggestion itself is a rule, not a model: pick the least-worn item in
+# each slot that suits today's temperature and weather.
+# ---------------------------------------------------------------------------
+
+WEATHER_FALLBACK = Path(app.root_path) / "static" / "weather_fallback.json"
+
+SLOTS = {
+    "outer":  ["Coats & Jackets"],
+    "top":    ["Shirts", "Sweaters", "Tshirts", "Tops"],
+    "bottom": ["Trousers"],
+    "shoes":  ["Formal Shoes", "Casual Shoes"],
+}
+
+# WMO weather codes -> a word we can show
+WMO = [(0, "Clear"), (1, "Mostly clear"), (2, "Partly cloudy"), (3, "Cloudy"),
+       (45, "Fog"), (48, "Fog"), (51, "Drizzle"), (61, "Rain"), (63, "Rain"),
+       (65, "Heavy rain"), (71, "Snow"), (80, "Showers"), (95, "Thunder")]
+
+
+def _wmo_text(code):
+    text = "Cloudy"
+    for threshold, label in WMO:
+        if code is not None and code >= threshold:
+            text = label
+    return text
+
+
+def current_weather():
+    """Live forecast if possible, cached sample otherwise."""
+    try:
+        url = ("https://api.open-meteo.com/v1/forecast"
+               "?latitude=39.90&longitude=116.40&current=temperature_2m,weather_code")
+        with urllib.request.urlopen(url, timeout=2.5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        now = payload["current"]
+        return {
+            "city": "Beijing",
+            "temp_c": round(float(now["temperature_2m"])),
+            "condition": _wmo_text(now.get("weather_code")),
+            "source": "live",
+        }
+    except Exception:
+        try:
+            with open(WEATHER_FALLBACK, encoding="utf-8") as fh:
+                cached = json.load(fh)
+            cached["source"] = "cached"
+            return cached
+        except Exception:
+            return None
+
+
+def suggest_outfit(uid, weather):
+    """Least-worn piece in each slot that suits today's weather."""
+    if not weather:
+        return [], ""
+    temp = weather.get("temp_c") or 18
+    wet = (weather.get("condition") or "").lower() in ("rain", "showers", "drizzle", "thunder")
+
+    if temp >= 22:
+        seasons = ("Summer", "All")
+    elif temp >= 12:
+        seasons = ("Spring", "Autumn", "All")
+    else:
+        seasons = ("Winter", "Autumn", "All")
+
+    chosen, reasons = [], []
+    slots = ["top", "bottom", "shoes"]
+    if temp < 20:
+        slots.insert(0, "outer")
+
+    for slot in slots:
+        names = SLOTS[slot]
+        if slot == "shoes" and (wet or temp < 10):
+            names = [n for n in names if n != "Casual Shoes"]
+        placeholders = ",".join(["%s"] * len(names))
+        row = one(
+            "SELECT ci.public_id, ci.name, ci.wear_count, ci.image_path "
+            "FROM clothing_item ci JOIN category c ON c.category_id = ci.category_id "
+            "WHERE ci.user_id = %s AND c.name IN (" + placeholders + ") "
+            "AND ci.season IN (" + ",".join(["%s"] * len(seasons)) + ") "
+            "ORDER BY ci.wear_count ASC, ci.price ASC LIMIT 1",
+            (uid, *names, *seasons),
+        )
+        if row:
+            chosen.append(row)
+
+    if not chosen:
+        return [], ""
+
+    if temp < 12:
+        sentence = "It is cold today"
+    elif temp < 20:
+        sentence = "It is cool today"
+    else:
+        sentence = "It is mild today"
+    if wet:
+        sentence += ", and wet, so the sneakers stay at home"
+    least = min(chosen, key=lambda r: r["wear_count"])
+    sentence += ". Least-worn pick: " + least["name"] + " ("
+    sentence += str(least["wear_count"]) + " wear"
+    sentence += "" if least["wear_count"] == 1 else "s"
+    sentence += ")."
+    reasons = [sentence]
+    return chosen, " ".join(reasons)
+
+
 @app.get("/")
 def dashboard():
     if not current_user():
@@ -270,7 +384,10 @@ def dashboard():
                        "FROM outfit o LEFT JOIN outfit_item oi ON oi.outfit_id = o.outfit_id WHERE o.user_id = %s "
                        "GROUP BY o.outfit_id, o.public_id, o.name, o.occasion ORDER BY times_worn DESC, o.name LIMIT 1",
                        (uid, uid))
+    weather = current_weather()
+    suggested, suggest_note = suggest_outfit(uid, weather)
     return render_template("dashboard.html", kpi=kpi, util=util, dormant=dormant, recent=recent,
+                           weather=weather, suggested=suggested, suggest_note=suggest_note,
                            most_worn=most_worn, closet=closet, outfit_today=outfit_today)
 
 

@@ -1,0 +1,8 @@
+{
+  "city": "Beijing",
+  "latitude": 39.90,
+  "longitude": 116.40,
+  "temp_c": 18,
+  "condition": "Cloudy",
+  "note": "Cached sample used when the forecast service cannot be reached."
+}

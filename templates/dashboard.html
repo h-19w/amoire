@@ -41,6 +41,28 @@
   </div>
 </div>
 
+{% if suggested %}
+<section class="card suggest">
+  <div class="card-head">
+    <h2>Suggested for today</h2>
+    <span class="weather-pill">
+      {{ weather.city }} · {{ weather.temp_c }}°C · {{ weather.condition }}
+    </span>
+  </div>
+  <div class="suggest-body">
+    <div class="thumb-row suggest-thumbs">
+      {% for s in suggested %}
+        <figure class="thumb">
+          <img src="{{ url_for('media', public_id=s.public_id) }}" alt="{{ s.name }}">
+          <figcaption>{{ s.name }}<br><span class="muted">{{ s.wear_count }} wear{{ '' if s.wear_count == 1 else 's' }}</span></figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    <p class="suggest-note muted">{{ suggest_note }}</p>
+  </div>
+</section>
+{% endif %}
+
 <div class="two-col">
 
   <section class="card">

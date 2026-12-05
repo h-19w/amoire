@@ -389,6 +389,22 @@ input.is-invalid, select.is-invalid {
   box-shadow: 0 0 0 3px rgba(155, 50, 38, .10);
 }
 
+
+/* ---------- daily suggestion ---------- */
+.weather-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; border-radius: 999px;
+  background: #F1EBE2; color: var(--ink-2);
+  font-size: 13px; font-weight: 500;
+}
+.weather-pill small {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+  background: var(--surface); padding: 1px 6px; border-radius: 999px;
+}
+.suggest-body { display: grid; gap: 10px; }
+.suggest-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; }
+.suggest-note { margin: 0; font-size: 13.5px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .auth-wrap { grid-template-columns: 1fr; gap: 32px; margin: 24px auto; }
