@@ -13,12 +13,16 @@
 
 /* ---------- the frame every screen shares ---------- */
 .screen {
-  min-height: 100vh;
   display: grid;
   align-content: center;
-  padding: clamp(20px, 5vh, 56px) var(--gutter);
+  padding: clamp(36px, 6vh, 68px) var(--gutter);
   border-top: 1px solid var(--line);
   scroll-margin-top: 64px;
+}
+.screen.hero {
+  min-height: calc(100vh - 64px);
+  padding-top: clamp(24px, 4vh, 48px);
+  padding-bottom: clamp(24px, 4vh, 48px);
 }
 .screen > .inner { width: 100%; max-width: 1180px; margin: 0 auto; }
 .screen:first-of-type { border-top: 0; }
@@ -31,7 +35,7 @@
   margin: 0 0 clamp(8px, 1.4vh, 14px);
 }
 .screen h2 {
-  font-size: clamp(24px, 3.4vw, 42px);
+  font-size: clamp(26px, 3.3vw, 40px);
   line-height: 1.1;
   letter-spacing: -.035em;
   font-weight: 800;
@@ -39,7 +43,7 @@
   max-width: 24ch;
 }
 .deck {
-  font-size: clamp(13px, 1.1vw, 15.5px);
+  font-size: clamp(13.5px, 1.05vw, 15px);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 54ch;
@@ -141,7 +145,7 @@
 /* ---------- 4-7 · feature rows ---------- */
 .feature-row {
   display: grid;
-  grid-template-columns: .92fr 1.08fr;
+  grid-template-columns: .82fr 1.18fr;
   gap: clamp(24px, 4vw, 64px);
   align-items: center;
 }
@@ -221,7 +225,7 @@
 .foot-cols a { font-size: 13.5px; color: var(--ink); }
 .foot-cols a:hover { color: var(--accent-ink); }
 .foot-legal {
-  margin-top: clamp(20px, 4vh, 40px); padding-top: 18px; border-top: 1px solid var(--line);
+  margin-top: clamp(16px, 3vh, 30px); padding-top: 18px; border-top: 1px solid var(--line);
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   font-size: 11.5px; color: var(--ink-2);
 }
@@ -245,7 +249,8 @@
   .site-foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .screen { min-height: auto; padding: 44px 18px; }
+  .screen { padding: 40px 18px; }
+  .screen.hero { min-height: auto; padding-top: 32px; }
   .numbers { grid-template-columns: 1fr 1fr; }
   .collage { aspect-ratio: 1 / 1; }
   .foot-cols { grid-template-columns: 1fr 1fr; }

@@ -103,10 +103,12 @@
     {% block content %}{% endblock %}
   </main>
 
+  {% block site_footer %}
   <footer class="foot">
     <span>Amoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
     <span>Course project · demo data</span>
   </footer>
+  {% endblock %}
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
   <script src="{{ url_for('static', filename='ui.js') }}" defer></script>
   {% block scripts %}{% endblock %}
