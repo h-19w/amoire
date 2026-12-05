@@ -11,23 +11,13 @@
 </div>
 
 <div class="kpi-strip">
-  <div class="kpi">
-    <span class="kpi-l">Utilisation</span>
-    <span class="kpi-n">{{ util }}<small>%</small></span>
-    <span class="kpi-h">{{ kpi.worn_items or 0 }} of {{ kpi.total_items or 0 }} items worn at least once</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-l">Cost / wear</span>
-    {% if kpi.cost_per_wear %}
-      <span class="kpi-n">${{ '%.2f'|format(kpi.cost_per_wear) }}</span>
-      <span class="kpi-h">average across worn items</span>
-    {% elif kpi.worn_items %}
-      <span class="kpi-n">&mdash;</span>
-      <span class="kpi-h">no prices recorded</span>
-    {% else %}
-      <span class="kpi-n">&mdash;</span>
-      <span class="kpi-h">nothing worn yet</span>
-    {% endif %}
+  {% set bucket = ((util / 5)|round(0, 'floor')|int) * 5 %}
+  <div class="kpi kpi-ruler">
+    <span class="kpi-l">{{ kpi.worn_items or 0 }} of {{ kpi.total_items or 0 }} items worn at least once</span>
+    <span class="ruler" role="img" aria-label="Utilisation {{ util }} percent">
+      <span class="ruler-mark m-{{ bucket }}"></span>
+      <span class="ruler-val m-{{ bucket }}">{{ util }}%</span>
+    </span>
   </div>
   <div class="kpi">
     <span class="kpi-l">Not worn in 90 days</span>
@@ -35,9 +25,9 @@
     <span class="kpi-h">flagged by the cursor procedure</span>
   </div>
   <div class="kpi">
-    <span class="kpi-l">Total wears</span>
-    <span class="kpi-n">{{ kpi.total_wears or 0 }}</span>
-    <span class="kpi-h">counted by the database trigger</span>
+    <span class="kpi-l">Pieces in the closet</span>
+    <span class="kpi-n">{{ kpi.total_items or 0 }}</span>
+    <span class="kpi-h">{{ kpi.total_wears or 0 }} wears recorded by the trigger</span>
   </div>
 </div>
 

@@ -35,7 +35,6 @@
       <th class="num">Wears</th>
       <th>Relative</th>
       <th>Last worn</th>
-      <th class="num">Cost / wear</th>
     </tr>
   </thead>
   <tbody>
@@ -51,7 +50,6 @@
         {% set pct = (((r.wear_count / top) * 20)|round(0, 'floor')|int) * 5 %}<span class="bar"><span class="w-{{ pct }}"></span></span>
       </td>
       <td>{{ r.last_worn or 'never' }}</td>
-      <td class="num">{{ '$%.2f'|format(r.cost_per_wear) if r.cost_per_wear is not none else '—' }}</td>
     </tr>
   {% endfor %}
   </tbody>
