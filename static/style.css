@@ -355,16 +355,11 @@ legend {
 .table-card { padding: 0; overflow: hidden; }
 table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.data th {
-  text-align: left; padding: 0 16px 10px;
-  background: transparent; border-bottom: 1px solid var(--ink);
-  font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0;
-  color: var(--ink-2); white-space: nowrap;
+  text-align: left; padding: 12px 16px;
+  background: #F6F1E8; border-bottom: 1px solid var(--line);
+  font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2);
 }
-table.data td {
-  padding: 12px 16px; border-bottom: 1px solid var(--line);
-  vertical-align: middle; white-space: nowrap;
-}
-table.data td.wrap, table.data .item-cell { white-space: normal; }
+table.data td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 table.data tr:last-child td { border-bottom: 0; }
 table.data tbody tr:hover { background: var(--panel); }
 table.data .num { text-align: right; }
@@ -785,16 +780,11 @@ input.is-invalid, select.is-invalid {
 .table-card { padding: 0; overflow: hidden; }
 table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.data th {
-  text-align: left; padding: 0 16px 10px;
-  background: transparent; border-bottom: 1px solid var(--ink);
-  font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0;
-  color: var(--ink-2); white-space: nowrap;
+  text-align: left; padding: 12px 16px;
+  background: #F6F1E8; border-bottom: 1px solid var(--line);
+  font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2);
 }
-table.data td {
-  padding: 12px 16px; border-bottom: 1px solid var(--line);
-  vertical-align: middle; white-space: nowrap;
-}
-table.data td.wrap, table.data .item-cell { white-space: normal; }
+table.data td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 table.data tr:last-child td { border-bottom: 0; }
 table.data tbody tr:hover { background: var(--panel); }
 table.data .num { text-align: right; }
@@ -1249,37 +1239,3 @@ body:not(.landing) .gh-btn {
 }
 body:not(.landing) .gh-btn .gh-label { display: none; }
 body:not(.landing) .gh-btn svg { display: block; margin: 0; }
-
-/* the bar carries more than fits on a laptop: drop the search and tighten
-   before anything gets clipped */
-@media (max-width: 1280px) {
-  .topbar { gap: 6px; }
-  .topbar .nav-search { display: none; }
-  .topbar .nav a { padding: 8px 8px; font-size: 12.5px; }
-  .topbar .btn-accent { padding: 0 6px 0 12px; font-size: 12.5px; }
-}
-@media (max-width: 1080px) {
-  .topbar .nav a { padding: 8px 6px; font-size: 12px; }
-  .topbar .btn-sm { display: none; }
-}
-
-/* report tables: figures and dates never break */
-.report-table th { white-space: nowrap; }
-.report-table td { white-space: nowrap; }
-.report-table td:nth-child(2) { white-space: normal; min-width: 12rem; }
-.report-table .bar-cell { min-width: 7rem; }
-
-/* tables, final word: a rule under the head, no fill, no card around it */
-table.data th,
-.report-table th,
-table.data thead,
-.report-table thead {
-  background: transparent !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-  font-weight: 600 !important;
-  font-size: 12px !important;
-  color: var(--ink-2) !important;
-}
-.report-table { border: 0 !important; border-radius: 0 !important; overflow: visible !important; }
-table.data thead th { border-bottom: 1px solid var(--ink) !important; padding-bottom: 10px !important; }
