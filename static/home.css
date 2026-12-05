@@ -306,3 +306,23 @@
   text-wrap: balance;
 }
 .numbers-screen .number b { font-size: clamp(40px, 5vw, 72px); }
+
+/* ---------- FAQ: one screen, tighter rows ---------- */
+.faq-screen {
+  min-height: calc(100vh - 120px);
+  align-content: center;
+  padding-top: clamp(28px, 5vh, 56px);
+  padding-bottom: clamp(28px, 5vh, 56px);
+}
+.faq-screen h2 { font-size: clamp(28px, 3.2vw, 42px); margin-bottom: clamp(10px, 1.6vh, 18px); }
+.faq-screen .eyebrow { margin-bottom: clamp(6px, 1vh, 10px); }
+.faq summary {
+  padding: clamp(12px, 1.7vh, 17px) 0;
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+.faq .a {
+  padding-bottom: clamp(12px, 1.7vh, 17px);
+  font-size: clamp(12.5px, .95vw, 14px);
+  line-height: 1.55;
+  max-width: 90ch;
+}
