@@ -1,40 +1,341 @@
 {% extends "base.html" %}
 {% block title %}Digital wardrobe{% endblock %}
 {% block body_class %}landing{% endblock %}
-{% block content %}
-<div class="auth-wrap">
-  <div class="auth-copy">
-    <p class="eyebrow">Digital wardrobe &amp; outfit planner</p>
-    <h1>Wear what you<br>already own.</h1>
-    <p class="lede">
-      Photograph your clothes, build outfits, and log what you wore.
-      Amoire turns that into the one number shopping apps never show you:
-      what each piece really costs you per wear.
-    </p>
-    <div class="stat-row">
-      <div class="stat"><span class="stat-n">73%</span><span class="stat-l">of items in a typical wardrobe never make it into an outfit</span></div>
-    </div>
-    <p class="fine">Figure reported by a commercial wardrobe app after analysing 17M+ items. We show you your own number.</p>
-  </div>
 
-  <div class="auth-card">
-    <h2>Sign in</h2>
-    <form method="post" action="{{ url_for('login') }}" class="stack">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <label>Username
-        <input name="username" autocomplete="username" required autofocus>
-      </label>
-      <label>Password
-        <input name="password" type="password" autocomplete="current-password" required>
-      </label>
-      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
-    </form>
-    <p class="fine">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
-    <div class="demo-hint">
-      <strong>Demo accounts</strong>
-      <code>demo_a / DemoPass!2026</code>
-      <code>demo_b / DemoPass!2026</code>
-    </div>
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+{% endblock %}
+
+{% macro plate(id, tint, cls) -%}
+  <figure class="{{ cls }}" style="background: {{ tint }}">
+    <img src="{{ url_for('demo_asset', filename='cut/item_' ~ id ~ '.webp') }}"
+         alt="" width="340" height="340" decoding="async">
+  </figure>
+{%- endmacro %}
+
+{% macro screen_image(name, alt) -%}
+  <div class="shot-frame">
+    <img src="{{ url_for('static', filename='screens/' ~ name ~ '.png') }}"
+         alt="{{ alt }}" loading="lazy" width="1500" height="753">
   </div>
+{%- endmacro %}
+
+{% block site_footer %}{% endblock %}
+
+{% block content %}
+<div class="home">
+
+  {# 1 · hook ------------------------------------------------------------ #}
+  <section class="screen hero" id="top">
+    <div class="inner hero-grid">
+      <div>
+        <p class="eyebrow">Digital wardrobe &amp; outfit planner</p>
+        <h1>Stop buying<br>what you<br>already own.</h1>
+        <p class="lead">
+          Photograph the pieces you have, build outfits from them, and log what you
+          actually wore. Amoire keeps the count, so the answer to “what do I wear”
+          stops being a guess.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#signin">Create an account</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="collage">
+        {{ plate('01', '#E9EDF2', 'c1') }}
+        {{ plate('03', '#E6ECF7', 'c2') }}
+        {{ plate('10', '#F3E9E1', 'c3') }}
+        {{ plate('05', '#EDF1E2', 'c4') }}
+      </div>
+    </div>
+  </section>
+
+  {# 2 · the problem ------------------------------------------------------ #}
+  <section class="screen">
+    <div class="inner">
+      <p class="eyebrow">The closet problem</p>
+      <h2>The numbers behind your closet.</h2>
+      <p class="deck">A wardrobe is not short of clothes. It is short of knowing which ones get used.</p>
+      <div class="numbers">
+        <div class="number">
+          <b>73%</b><span>of the items in a typical wardrobe never make it into an outfit</span>
+          <small>Reported by a commercial wardrobe app after analysing 17M+ items</small>
+        </div>
+        <div class="number"><b>90</b><span>days before a piece counts as forgotten</span></div>
+        <div class="number"><b>1</b><span>tap is what logging a wear should cost you</span></div>
+        <div class="number"><b>0</b><span>subscriptions, or uploads that leave your machine</span></div>
+      </div>
+    </div>
+  </section>
+
+  {# 3 · mechanism -------------------------------------------------------- #}
+  <section class="screen" id="how">
+    <div class="inner">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, then it runs itself.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Photograph</h3>
+          <p>Shoot a piece on a plain surface. The background is removed, so it
+             sits on the shelf like an object, not a snapshot.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Build</h3>
+          <p>Put pieces together into outfits. The builder only offers your own
+             closet, so nothing is suggested that you cannot wear today.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Log</h3>
+          <p>One tap when you wear it. Every piece in that outfit goes up by one,
+             and the reports follow automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# 4 · catalog ---------------------------------------------------------- #}
+  <section class="screen" id="features">
+    <div class="inner feature-row">
+      <div class="feature-copy">
+        <p class="eyebrow">Catalog</p>
+        <h2>Five fields and a photo.</h2>
+        <p class="deck">Name, colour, season, style and price. Everything else the
+          page works out for itself.</p>
+        <ul class="feature-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Plain-background photos are cut out on upload</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Uploads are re-encoded, so a disguised file cannot ride along</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Validation happens server-side, not in the browser</li>
+        </ul>
+      </div>
+      {{ screen_image('item_form', 'The item form, filled in') }}
+    </div>
+  </section>
+
+  {# 5 · closet ----------------------------------------------------------- #}
+  <section class="screen">
+    <div class="inner feature-row flip">
+      <div class="feature-copy">
+        <p class="eyebrow">Closet</p>
+        <h2>The whole wardrobe at a glance.</h2>
+        <p class="deck">Search by name, filter by category, season or colour. Every
+          row is filtered by the session user inside the SQL, not after the fetch.</p>
+        <ul class="feature-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Wears per piece, counted by a database trigger</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>⌘K jumps straight to the search field</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Another user's record answers 404, so IDs cannot be probed</li>
+        </ul>
+      </div>
+      {{ screen_image('closet', 'The closet list with twelve pieces') }}
+    </div>
+  </section>
+
+  {# 6 · outfits + wear log ----------------------------------------------- #}
+  <section class="screen">
+    <div class="inner feature-row">
+      <div class="feature-copy">
+        <p class="eyebrow">Outfits &amp; the wear log</p>
+        <h2>Build it once, log it in a tap.</h2>
+        <p class="deck">An outfit is a set of your own pieces. Logging one wear
+          raises the count on every piece in it — the trigger does that, not the page.</p>
+        <ul class="feature-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>A foreign key keeps an outfit and its pieces with one owner</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Future dates are refused by the form and by the table</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>History is never edited, only appended</li>
+        </ul>
+      </div>
+      {{ screen_image('outfits', 'The outfit list') }}
+    </div>
+  </section>
+
+  {# 7 · weather + reports ------------------------------------------------- #}
+  <section class="screen">
+    <div class="inner feature-row flip">
+      <div class="feature-copy">
+        <p class="eyebrow">Weather &amp; reports</p>
+        <h2>Today's outfit, and what it all adds up to.</h2>
+        <p class="deck">Pick a city and the suggestion re-runs: temperature sets the
+          season window, rain excludes the wrong shoes, and the least-worn piece
+          wins the tie. Both reports print.</p>
+
+        <div class="wx-bar" data-wx>
+          <button class="wx-chip" type="button" data-wx-open aria-haspopup="listbox">
+            <span class="city" data-wx-city>Beijing</span>
+            <span class="cond" data-wx-cond>5°C · cloudy</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="wx-icon" type="button" data-wx-refresh title="Show another outfit" aria-label="Show another outfit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+            </svg>
+          </button>
+
+          <div class="wx-pop" data-wx-pop hidden>
+            <div class="wx-search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A929C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+              <input type="search" placeholder="Search a city…" data-wx-q aria-label="Search a city">
+            </div>
+            <div class="wx-row loc" role="option" tabindex="0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span class="n">Use my current location</span>
+            </div>
+            <div class="wx-group">Popular</div>
+            <div data-wx-list>
+              {% for city, cond in [('Beijing','5°C · cloudy'), ('Shanghai','12°C · clear'),
+                                    ('Shenzhen','23°C · humid'), ('Chengdu','9°C · overcast'),
+                                    ('Hong Kong','21°C · showers'), ('London','4°C · drizzle'),
+                                    ('New York','2°C · snow'), ('Singapore','29°C · thunder')] %}
+                <div class="wx-row{{ ' on' if city == 'Beijing' }}" role="option" tabindex="0"
+                     data-city="{{ city }}" data-cond="{{ cond }}">
+                  <span class="n">{{ city }}</span><span class="m">{{ cond }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <ul class="feature-list">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Rules, not a model: the note says which condition decided</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Offline, the cached sample is used instead of an empty page</li>
+        </ul>
+      </div>
+      {{ screen_image('report', 'The wear-frequency report') }}
+    </div>
+  </section>
+
+  {# 8 · questions -------------------------------------------------------- #}
+  <section class="screen" id="faq">
+    <div class="inner">
+      <p class="eyebrow">Questions</p>
+      <h2>The ones that always come up.</h2>
+      <div class="faq">
+        <details open>
+          <summary>Do I have to photograph every piece on a white background?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">No. Any plain, evenly lit surface works — a sheet of paper, a
+            white desk, a bedsheet. The uploader only removes the background when the
+            border is mostly light; otherwise the photo is kept as it is, which is
+            better than a ragged cut-out.</p>
+        </details>
+        <details>
+          <summary>What happens to a piece I stop wearing?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">After ninety days untouched it appears under “Forgotten pieces”
+            on the dashboard. A cursor procedure walks the wear history and flags it;
+            nothing is deleted and nothing is hidden.</p>
+        </details>
+        <details>
+          <summary>Is my wardrobe visible to anyone else?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">No. Every query carries the session user as a predicate, and a
+            record belonging to somebody else answers 404 rather than 403, so an
+            identifier cannot even be probed for existence. Photographs are served
+            through an authenticated route, never as static files.</p>
+        </details>
+        <details>
+          <summary>Does it need a network connection?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">No. One machine runs the app and the database. The weather
+            lookup is the only outbound call, and it falls back to a cached sample
+            after 2.5 seconds, so the page never waits on it.</p>
+        </details>
+        <details>
+          <summary>How is this different from the wardrobe apps I have seen?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">It runs on your own data, with no model in the loop. The
+            suggestion is a rule you could read: below 20°C an outer layer is added,
+            below 10°C or in rain the casual shoes are excluded, and among the
+            survivors the least-worn piece is preferred.</p>
+        </details>
+        <details>
+          <summary>What do I need to try it?
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+          <p class="a">A browser. The demo account below is already filled with twelve
+            pieces, five outfits and thirteen wear records, so every screen has
+            something in it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {# 9 · sign in ---------------------------------------------------------- #}
+  <section class="screen" id="signin">
+    <div class="inner hero-grid">
+      <div>
+        <p class="eyebrow">Twelve photographs is enough to start.</p>
+        <h2 style="max-width: 18ch">Sign in, or make a wardrobe of your own.</h2>
+        <p class="deck" style="margin-bottom: 0">
+          The demo account already holds twelve pieces, five outfits and thirteen
+          wear records, so every screen has something in it.
+        </p>
+      </div>
+      <div class="signin-card">
+        <h2>Sign in</h2>
+        <p class="hint">Your wardrobe is private to your account.</p>
+        <form method="post" action="{{ url_for('login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="submit" type="submit">Sign in</button>
+        </form>
+        <p class="alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+        <div class="demo-box"><b>Demo account</b><br>demo_user_4 / DemoPass!2026</div>
+      </div>
+    </div>
+  </section>
+
+  {# 10 · footer ---------------------------------------------------------- #}
+  <section class="screen" style="align-content: end; min-height: auto; padding-top: 40px;">
+    <div class="inner">
+      <div class="site-foot">
+        <div class="foot-brand">
+          <div class="logo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 6.5a2 2 0 1 1 2-2"/><path d="M12 6.5V9"/>
+              <path d="M4.5 13.5 12 9l7.5 4.5V19h-15z"/>
+            </svg>
+            Amoire
+          </div>
+          <p>Wear what you already own. A wardrobe that keeps its own count.</p>
+        </div>
+
+        <div class="foot-cols">
+          <div>
+            <h4>The app</h4>
+            <ul>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#faq">Questions</a></li>
+              <li><a href="#signin">Sign in</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>The project</h4>
+            <ul>
+              <li><a href="https://github.com/h-19w/amoire" target="_blank" rel="noopener">Source on GitHub</a></li>
+              <li><a href="https://github.com/h-19w/amoire#readme" target="_blank" rel="noopener">README</a></li>
+              <li><a href="https://github.com/h-19w/amoire/pulls" target="_blank" rel="noopener">Pull requests</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-legal">
+        <span>Amoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
+        <span>Course project · demo data</span>
+      </div>
+    </div>
+  </section>
+
 </div>
 {% endblock %}
