@@ -33,7 +33,7 @@
         <h1>Stop buying<br>what you<br>already own.</h1>
         <p class="lead">
           Photograph the pieces you have, build outfits from them, and log what you
-          actually wore. Amoire keeps the count, so the answer to “what do I wear”
+          actually wore. Armoire keeps the count, so the answer to “what do I wear”
           stops being a guess.
         </p>
         <div class="hero-actions">
@@ -42,67 +42,59 @@
         </div>
       </div>
 
-      <div class="collage">
-        {{ plate('01', '#E9EDF2', 'c1') }}
-        {{ plate('03', '#E6ECF7', 'c2') }}
-        {{ plate('10', '#F3E9E1', 'c3') }}
-        {{ plate('05', '#EDF1E2', 'c4') }}
-      </div>
+      <figure class="hero-outfit">
+        <img src="{{ url_for('static', filename='brand/hero-outfit.webp') }}"
+             alt="A coat, a knit, trousers and boots laid out as one outfit"
+             width="1100" height="1300" decoding="async">
+      </figure>
     </div>
   </section>
 
   {# 2 · the problem ------------------------------------------------------ #}
-  <section class="screen">
+  <section class="screen numbers-screen">
     <div class="inner">
       <p class="eyebrow">The closet problem</p>
       <h2>The numbers behind your closet.</h2>
       <p class="deck">A wardrobe is not short of clothes. It is short of knowing which ones get used.</p>
       <div class="numbers">
         <div class="number">
-          <b>73%</b><span>of the items in a typical wardrobe never make it into an outfit</span>
-          <small>Reported by a commercial wardrobe app after analysing 17M+ items</small>
+          <b>9 of 12</b>
+          <span>pieces in the demo wardrobe have been worn at least once</span>
         </div>
-        <div class="number"><b>90</b><span>days before a piece counts as forgotten</span></div>
-        <div class="number"><b>1</b><span>tap is what logging a wear should cost you</span></div>
-        <div class="number"><b>0</b><span>subscriptions, or uploads that leave your machine</span></div>
+        <div class="number">
+          <b>4</b>
+          <span>have not been out in ninety days, and the dashboard says so</span>
+        </div>
+        <div class="number">
+          <b>1</b>
+          <span>tap is what logging a wear costs you</span>
+        </div>
+        <div class="number">
+          <b>0</b>
+          <span>subscriptions, or uploads that leave your machine</span>
+        </div>
       </div>
+
+      <p class="numbers-close">
+        You already own enough for outfits you have not tried yet.
+        Every figure here is counted from the demo wardrobe — open the reports and check it.
+      </p>
     </div>
   </section>
 
-  {# 3 · mechanism -------------------------------------------------------- #}
-  <section class="screen" id="how">
+  {# 3 · how it works, one step per row --------------------------------- #}
+  <section class="screen steps-intro" id="how">
     <div class="inner">
       <p class="eyebrow">How it works</p>
-      <h2>Three steps, then it runs itself.</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Photograph</h3>
-          <p>Shoot a piece on a plain surface. The background is removed, so it
-             sits on the shelf like an object, not a snapshot.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Build</h3>
-          <p>Put pieces together into outfits. The builder only offers your own
-             closet, so nothing is suggested that you cannot wear today.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Log</h3>
-          <p>One tap when you wear it. Every piece in that outfit goes up by one,
-             and the reports follow automatically.</p>
-        </div>
-      </div>
+      <h2>Four steps, then it runs itself.</h2>
     </div>
   </section>
 
-  {# 4 · catalog ---------------------------------------------------------- #}
-  <section class="screen" id="features">
+  <section class="screen no-rule" id="features">
     <div class="inner feature-row">
       <div class="feature-copy">
-        <p class="eyebrow">Catalog</p>
-        <h2>Five fields and a photo.</h2>
+        <p class="eyebrow"><span class="step-chip">1</span> Photograph</p>
+        <h2>Two fields and a photo.</h2>
         <p class="deck">Name, colour, season, style and price. Everything else the
           page works out for itself.</p>
         <ul class="feature-list">
@@ -116,10 +108,10 @@
   </section>
 
   {# 5 · closet ----------------------------------------------------------- #}
-  <section class="screen">
+  <section class="screen step-row">
     <div class="inner feature-row flip">
       <div class="feature-copy">
-        <p class="eyebrow">Closet</p>
+        <p class="eyebrow"><span class="step-chip">2</span> Catalogue</p>
         <h2>The whole wardrobe at a glance.</h2>
         <p class="deck">Search by name, filter by category, season or colour. Every
           row is filtered by the session user inside the SQL, not after the fetch.</p>
@@ -134,11 +126,11 @@
   </section>
 
   {# 6 · outfits + wear log ----------------------------------------------- #}
-  <section class="screen">
+  <section class="screen step-row">
     <div class="inner feature-row">
       <div class="feature-copy">
-        <p class="eyebrow">Outfits &amp; the wear log</p>
-        <h2>Build it once, log it in a tap.</h2>
+        <p class="eyebrow"><span class="step-chip">3</span> Build</p>
+        <h2>Build it once, then log it in a tap.</h2>
         <p class="deck">An outfit is a set of your own pieces. Logging one wear
           raises the count on every piece in it — the trigger does that, not the page.</p>
         <ul class="feature-list">
@@ -152,10 +144,10 @@
   </section>
 
   {# 7 · weather + reports ------------------------------------------------- #}
-  <section class="screen">
+  <section class="screen step-row">
     <div class="inner feature-row flip">
       <div class="feature-copy">
-        <p class="eyebrow">Weather &amp; reports</p>
+        <p class="eyebrow"><span class="step-chip">4</span> Wear &amp; review</p>
         <h2>Today's outfit, and what it all adds up to.</h2>
         <p class="deck">Pick a city and the suggestion re-runs: temperature sets the
           season window, rain excludes the wrong shoes, and the least-worn piece
@@ -207,7 +199,7 @@
   </section>
 
   {# 8 · questions -------------------------------------------------------- #}
-  <section class="screen" id="faq">
+  <section class="screen faq-screen" id="faq">
     <div class="inner">
       <p class="eyebrow">Questions</p>
       <h2>The ones that always come up.</h2>
@@ -261,50 +253,33 @@
     </div>
   </section>
 
-  {# 9 · sign in ---------------------------------------------------------- #}
-  <section class="screen" id="signin">
-    <div class="inner hero-grid">
-      <div>
-        <p class="eyebrow">Twelve photographs is enough to start.</p>
-        <h2 style="max-width: 18ch">Sign in, or make a wardrobe of your own.</h2>
-        <p class="deck" style="margin-bottom: 0">
-          The demo account already holds twelve pieces, five outfits and thirteen
-          wear records, so every screen has something in it.
-        </p>
-      </div>
-      <div class="signin-card">
-        <h2>Sign in</h2>
-        <p class="hint">Your wardrobe is private to your account.</p>
-        <form method="post" action="{{ url_for('login') }}">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <div class="field">
-            <label for="username">Username</label>
-            <input id="username" name="username" autocomplete="username" required>
-          </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
-          </div>
-          <button class="submit" type="submit">Sign in</button>
-        </form>
-        <p class="alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
-        <div class="demo-box"><b>Demo account</b><br>demo_user_4 / DemoPass!2026</div>
+  {# 9 · the ask ---------------------------------------------------------- #}
+  <section class="screen cta-screen" id="signin">
+    <div class="inner">
+      <p class="eyebrow">Twelve photographs is enough to start.</p>
+      <h2>Sign in, or make a wardrobe of your own.</h2>
+      <p class="deck">
+        The demo account already holds twelve pieces, five outfits and thirteen
+        wear records, so every screen has something in it.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-wide" href="{{ url_for('login') }}">Enter the ARMOIRE</a>
       </div>
     </div>
   </section>
 
   {# 10 · footer ---------------------------------------------------------- #}
-  <section class="screen" style="align-content: end; min-height: auto; padding-top: 40px;">
+  <section class="screen foot-screen">
     <div class="inner">
       <div class="site-foot">
         <div class="foot-brand">
           <div class="logo">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 6.5a2 2 0 1 1 2-2"/><path d="M12 6.5V9"/>
-              <path d="M4.5 13.5 12 9l7.5 4.5V19h-15z"/>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.2 14.6 4l3.2-.3 1.1 3 2.4 2.1-1 3.1 1 3.1-2.4 2.1-1.1 3-3.2-.3L12 21.8 9.4 20l-3.2.3-1.1-3-2.4-2.1 1-3.1-1-3.1 2.4-2.1 1.1-3 3.2.3z"/>
+              <circle cx="12" cy="12" r="5.4"/>
             </svg>
-            Amoire
+            <span class="brand-word">Armoire</span>
           </div>
           <p>Wear what you already own. A wardrobe that keeps its own count.</p>
         </div>
@@ -331,7 +306,7 @@
       </div>
 
       <div class="foot-legal">
-        <span>Amoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
+        <span>Armoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
         <span>Course project · demo data</span>
       </div>
     </div>

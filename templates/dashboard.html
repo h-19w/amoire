@@ -36,9 +36,34 @@
 <section class="card suggest">
   <div class="card-head">
     <h2>Suggested for today</h2>
-    <span class="weather-pill">
-      {{ weather.city }} · {{ weather.temp_c }}°C · {{ weather.condition }}
-    </span>
+    <div class="suggest-tools">
+      <details class="wx">
+        <summary class="wx-chip">
+          <span class="city">{{ city }}</span>
+          <span class="cond">{{ weather.temp_c }}°C · {{ weather.condition }}</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </summary>
+        <div class="wx-pop">
+          <div class="wx-group">Popular</div>
+          {% for name in cities %}
+            <a class="wx-row{{ ' on' if name == city }}" href="{{ url_for('dashboard', city=name) }}">
+              <span class="n">{{ name }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </details>
+
+      <a class="wx-icon" href="{{ url_for('dashboard', city=city, again=again + 1) }}"
+         title="Show another outfit" aria-label="Show another outfit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+        </svg>
+      </a>
+    </div>
   </div>
   <div class="suggest-body">
     <div class="thumb-row suggest-thumbs">

@@ -6,10 +6,7 @@
    reflows instead of pushing a block onto a second screen.
    ===================================================================== */
 
-.home {
-  --gutter: clamp(18px, 5vw, 64px);
-  --stack: clamp(20px, 3.4vh, 44px);
-}
+.home { --stack: clamp(20px, 3.4vh, 44px); }
 
 /* ---------- the frame every screen shares ---------- */
 .screen {
@@ -20,8 +17,8 @@
   scroll-margin-top: 64px;
 }
 .screen.hero {
-  min-height: calc(100vh - 64px);
-  padding-top: clamp(24px, 4vh, 48px);
+  min-height: calc(100vh - 170px);
+  padding-top: clamp(16px, 2.5vh, 32px);
   padding-bottom: clamp(24px, 4vh, 48px);
 }
 .screen > .inner { width: 100%; max-width: 1180px; margin: 0 auto; }
@@ -35,7 +32,7 @@
   margin: 0 0 clamp(8px, 1.4vh, 14px);
 }
 .screen h2 {
-  font-size: clamp(26px, 3.3vw, 40px);
+  font-size: clamp(28px, 3.9vw, 48px);
   line-height: 1.1;
   letter-spacing: -.035em;
   font-weight: 800;
@@ -43,7 +40,7 @@
   max-width: 24ch;
 }
 .deck {
-  font-size: clamp(13.5px, 1.05vw, 15px);
+  font-size: clamp(14.5px, 1.2vw, 17px);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 54ch;
@@ -58,14 +55,14 @@
   align-items: center;
 }
 .hero h1 {
-  font-size: clamp(32px, 5.2vw, 64px);
+  font-size: clamp(40px, 6.6vw, 86px);
   line-height: 1.02;
   letter-spacing: -.045em;
   font-weight: 800;
   margin: 0 0 clamp(12px, 2vh, 20px);
 }
 .hero .lead {
-  font-size: clamp(13.5px, 1.15vw, 16.5px);
+  font-size: clamp(15px, 1.35vw, 19px);
   line-height: 1.6;
   color: var(--ink-2);
   max-width: 36ch;
@@ -78,7 +75,7 @@
 .collage {
   position: relative;
   aspect-ratio: 1 / .92;
-  max-height: min(62vh, 520px);
+  max-height: min(68vh, 620px);
   margin: 0 auto;
   width: 100%;
   max-width: 520px;
@@ -86,19 +83,17 @@
 .collage figure {
   position: absolute;
   margin: 0;
-  border-radius: 18px;
   display: grid;
   place-items: center;
-  padding: 10px;
-  box-shadow: 0 18px 44px rgba(11, 13, 16, .10);
-  overflow: hidden;
+  background: transparent !important;
+  filter: drop-shadow(0 26px 38px rgba(11, 13, 16, .16));
 }
 .collage img { width: 100%; height: 100%; min-width: 0; min-height: 0;
                object-fit: contain; display: block; }
-.collage .c1 { width: 40%; height: 46%; left: 4%;  top: 8%;  z-index: 2; transform: rotate(-3deg); }
-.collage .c2 { width: 38%; height: 44%; right: 2%; top: 2%;  z-index: 1; transform: rotate(2.5deg); }
-.collage .c3 { width: 38%; height: 44%; left: 14%; bottom: 2%; z-index: 3; transform: rotate(1.5deg); }
-.collage .c4 { width: 36%; height: 42%; right: 6%; bottom: 8%; z-index: 4; transform: rotate(-2deg); }
+.collage .c1 { width: 52%; height: 58%; left: 0;   top: 4%;  z-index: 2; transform: rotate(-4deg); }
+.collage .c2 { width: 44%; height: 54%; right: 0;  top: 0;   z-index: 1; transform: rotate(3deg); }
+.collage .c3 { width: 50%; height: 52%; left: 8%;  bottom: 0; z-index: 3; transform: rotate(2deg); }
+.collage .c4 { width: 42%; height: 48%; right: 4%; bottom: 4%; z-index: 4; transform: rotate(-3deg); }
 
 /* ---------- 2 · numbers ---------- */
 .numbers {
@@ -216,7 +211,8 @@
   gap: clamp(28px, 5vw, 80px);
   align-items: start;
 }
-.foot-brand .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.foot-brand .logo { display: flex; align-items: center; gap: 10px; color: var(--brand); }
+.foot-brand .logo .brand-word { font-size: 19px; }
 .foot-brand .logo svg { flex: 0 0 auto; }
 .foot-brand p { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); max-width: 26ch; line-height: 1.6; }
 .foot-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
@@ -260,3 +256,136 @@
   .gh-btn .gh-label { display: none; }
   .gh-btn { width: 40px; padding: 0; justify-content: center; }
 }
+
+/* one composed outfit instead of four floating pieces */
+.hero-outfit {
+  margin: 0; display: grid; place-items: center;
+  max-width: 560px; justify-self: center;
+}
+.hero-outfit img {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: min(68vh, 620px);
+}
+
+/* ---------- 2 · the numbers, centred and given a screen ---------- */
+.numbers-screen {
+  min-height: calc(100vh - 120px);
+  align-content: center;
+  text-align: center;
+  padding-top: clamp(40px, 8vh, 96px);
+  padding-bottom: clamp(40px, 8vh, 96px);
+}
+.numbers-screen h2 {
+  max-width: 24ch; margin-left: auto; margin-right: auto;
+  font-size: clamp(34px, 4.6vw, 62px);
+}
+.numbers-screen .deck {
+  max-width: 52ch; margin-left: auto; margin-right: auto;
+  font-size: clamp(16px, 1.35vw, 20px);
+  margin-bottom: clamp(40px, 7vh, 76px);
+}
+.numbers-screen .numbers { gap: clamp(24px, 4vw, 56px); }
+.numbers-screen .number { text-align: center; }
+.numbers-screen .number b {
+  font-size: clamp(44px, 5.6vw, 82px);
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+.numbers-screen .number span { font-size: clamp(14px, 1.15vw, 17px); line-height: 1.5; }
+.numbers-screen .number small { font-size: clamp(11.5px, .95vw, 13px); margin-top: 12px; }
+
+/* the closing line under the figures, filling the screen the way the
+   reference does with its summary paragraph */
+.numbers-close {
+  margin: clamp(44px, 7vh, 80px) auto 0;
+  max-width: 54ch;
+  font-size: clamp(18px, 1.9vw, 26px);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.numbers-screen .number b { font-size: clamp(40px, 5vw, 72px); }
+
+/* ---------- FAQ: one screen, tighter rows ---------- */
+.faq-screen {
+  min-height: calc(100vh - 120px);
+  align-content: center;
+  padding-top: clamp(28px, 5vh, 56px);
+  padding-bottom: clamp(28px, 5vh, 56px);
+}
+.faq-screen h2 { font-size: clamp(32px, 3.9vw, 52px); margin-bottom: clamp(14px, 2.2vh, 26px); }
+.faq-screen .eyebrow { margin-bottom: clamp(6px, 1vh, 10px); }
+.faq summary {
+  padding: clamp(16px, 2.3vh, 24px) 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+}
+.faq .a {
+  padding-bottom: clamp(16px, 2.3vh, 24px);
+  font-size: clamp(14px, 1.1vw, 16.5px);
+  line-height: 1.6;
+  max-width: 92ch;
+}
+
+/* the closing ask: one wide button, nothing beside it */
+.btn-wide { height: 56px; padding: 0 40px; font-size: 16px; }
+
+/* ---------- the closing ask, centred like the reference ---------- */
+.cta-screen { min-height: calc(100vh - 120px); align-content: center; text-align: center; }
+.cta-screen h2 {
+  max-width: 22ch; margin: 0 auto clamp(16px, 2.4vh, 26px);
+  font-size: clamp(34px, 4.4vw, 58px);
+}
+.cta-screen .deck { max-width: 54ch; margin: 0 auto clamp(28px, 4vh, 44px); }
+.cta-screen .hero-actions { justify-content: center; }
+
+/* the closing ask needs no screen of its own; just its own space */
+.cta-screen {
+  min-height: auto;
+  padding-top: clamp(56px, 9vh, 104px);
+  padding-bottom: clamp(56px, 9vh, 104px);
+}
+
+/* footer as a dark band that runs to the edges */
+.foot-screen {
+  min-height: auto;
+  background: var(--ink);
+  color: var(--paper);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(44px, 7vh, 72px) 0;
+  border-top: 0;
+}
+.foot-screen .inner { max-width: var(--shell, 1180px); margin: 0 auto; padding: 0 var(--gutter); }
+.foot-screen .foot-brand .logo { color: var(--accent); }
+.foot-screen .foot-brand .brand-word { color: var(--paper); }
+.foot-screen .foot-brand p { color: rgba(255,255,255,.62); }
+.foot-screen .foot-cols h4 { color: rgba(255,255,255,.5); }
+.foot-screen .foot-cols a { color: var(--paper); }
+.foot-screen .foot-cols a:hover { color: var(--accent); }
+.foot-screen .foot-legal {
+  border-top: 1px solid rgba(255,255,255,.16);
+  color: rgba(255,255,255,.55);
+}
+
+/* the step chip that carries the sequence through the rows */
+.step-chip {
+  display: inline-grid; place-items: center;
+  width: 22px; height: 22px; margin-right: 8px;
+  border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 11.5px; font-weight: 800; vertical-align: -4px;
+}
+
+/* the intro and the first step read as one block: no rule between them */
+.screen.no-rule { border-top: 0; }
+.screen.no-rule + .screen.no-rule { border-top: 0; }
+
+/* a rule separates the numbers from the steps, and the intro sits tight
+   against the first step instead of floating in its own screen */
+.screen.steps-intro { padding-bottom: 4px; }
+.steps-intro h2 { margin-bottom: 0; }
+
+/* the four steps read as one run: no rules between them */
+.screen.step-row { border-top: 0; }

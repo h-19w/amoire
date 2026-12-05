@@ -7,9 +7,7 @@
     <h1>{{ meta.title }}</h1>
     <p class="sub">{{ rows|length }} record{{ '' if rows|length == 1 else 's' }}{% if q %} matching “{{ q }}”{% endif %}</p>
   </div>
-  {% if meta.new_route %}
-    <a class="btn btn-primary" href="{{ url_for(meta.new_route) }}">+ Add</a>
-  {% endif %}
+
 </div>
 
 <form class="filterbar" method="get">
@@ -65,7 +63,7 @@
       {% for r in rows %}
         <tr>
           {% for key, label in meta.columns %}
-            <td>{{ r[key] if r[key] is not none else '—' }}</td>
+            <td data-label="{{ label }}">{{ r[key] if r[key] is not none else '—' }}</td>
           {% endfor %}
           <td class="actions">
             {% if meta.edit_route %}

@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Amoire{% endblock %} · Amoire</title>
+  <title>{% block title %}Armoire{% endblock %} · Armoire</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='theme-init.js') }}"></script>
   {% block head_extra %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
-    <a class="brand" href="{{ url_for('dashboard') }}">
-      <span class="brand-mark">A</span>Amoire
+    <a class="brand" href="{{ url_for('dashboard') }}" aria-label="ARMOIRE">
+      <svg class="brand-seal" width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.2 14.6 4l3.2-.3 1.1 3 2.4 2.1-1 3.1 1 3.1-2.4 2.1-1.1 3-3.2-.3L12 21.8 9.4 20l-3.2.3-1.1-3-2.4-2.1 1-3.1-1-3.1 2.4-2.1 1.1-3 3.2.3z"/>
+        <circle cx="12" cy="12" r="5.4"/>
+      </svg>
+      <span class="brand-word">Armoire</span>
     </a>
 
     {% if current_user() %}
@@ -32,6 +37,7 @@
         <a href="{{ url_for('table_list', table_name='outfit') }}">Outfits</a>
         <a href="{{ url_for('table_list', table_name='wear_history') }}">Wear log</a>
         <a href="{{ url_for('report_wear') }}">Reports</a>
+        <a href="{{ url_for('report_insights') }}">Insights</a>
       </nav>
 
       <div class="topbar-right">
@@ -62,8 +68,8 @@
     {% else %}
       <nav class="nav nav-public">
         <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#demo">Demo</a>
+        <a href="#features">Steps</a>
+        <a href="#faq">Questions</a>
       </nav>
       <div class="topbar-right">
                 <a class="gh-btn" href="https://github.com/h-19w/amoire" target="_blank" rel="noopener"
@@ -79,7 +85,7 @@
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
           </svg>
         </button>
-        <a class="btn-accent" href="#signin">Try the demo
+        <a class="btn-accent" href="{{ url_for('login') }}">Join ARMOIRE
           <span class="tail" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="2.5" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -105,7 +111,7 @@
 
   {% block site_footer %}
   <footer class="foot">
-    <span>Amoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
+    <span>Armoire · CPS 3740 Digital Wardrobe &amp; Outfit Planner</span>
     <span>Course project · demo data</span>
   </footer>
   {% endblock %}

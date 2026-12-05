@@ -1,17 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Sign in{% endblock %}
+{% block body_class %}auth{% endblock %}
 {% block content %}
 <div class="auth-wrap">
   <div class="auth-copy">
-    <h1>Wear what you own.</h1>
+    <p class="eyebrow">Digital wardrobe &amp; outfit planner</p>
+    <h1>Wear what you<br>already own.</h1>
     <p class="lede">
-      Amoire keeps your wardrobe in one place, remembers what you actually wear,
+      Armoire keeps your wardrobe in one place, remembers what you actually wear,
       and shows you the pieces you have forgotten about.
     </p>
     <ul class="bullets">
-      <li>Track every item with a photo, colour, season and style.</li>
-      <li>Log what you wore — wear counts update automatically.</li>
-      <li>See cost per wear and the items sitting idle for 90 days.</li>
+      <li>Every piece photographed, catalogued and counted.</li>
+      <li>Outfits built only from clothes you own.</li>
+      <li>The pieces you stopped wearing, before you buy another one.</li>
     </ul>
   </div>
 
@@ -29,9 +31,8 @@
     </form>
     <p class="fine">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
     <div class="demo-hint">
-      <strong>Demo accounts</strong>
-      <code>demo_a / DemoPass!2026</code>
-      <code>demo_b / DemoPass!2026</code>
+      <strong>Demo account</strong>
+      <code>demo_user_4 / DemoPass!2026</code>
     </div>
   </div>
 </div>
